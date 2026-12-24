@@ -3,364 +3,914 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F3EF">
     <title>帖子列表 - 千白分享</title>
-    <style>
-        /* ========== 基础风格 ========== */
+<style>
+        /* ===== Cream-minimal homepage (app shell + sheets, from the stats prototype) ===== */
         :root {
-            --sidebar-width: 260px;
-            --nav-offset: 60px;
-            --border-color: #000;
-            --bg-card: #fff;
-            --bg-sidebar: #fff;
-            --text-dark: #2a1a2e;
-            --text-mid: #5a3e4b;
-            --text-light: #bba3ad;
-            --shadow: 4px 4px 0 rgba(0,0,0,0.1);
-            --pink: #f9bddd;
-            --pink-dark: #c44569;
-            --pink-light: #ffcfe2;
-        }
-
-        @font-face {
-            font-family: 'ZQKNNY';
-            src: url('ZQKNNY-Medium-2.woff2') format('woff2');
-            font-weight: 500; font-style: normal; font-display: swap;
+            --bg: #F4F3EF;
+            --bg-card: #FDFCFA;
+            --bg-sidebar: #FDFCFA;
+            --border-color: #D8DBD5;
+            --line: #D8DBD5;
+            --rule-soft: #E8E6DF;
+            --text: #181818;
+            --text-dark: #181818;
+            --text-mid: #646B62;
+            --text-light: #8A8F87;
+            --ink: #181818;
+            --ink-mid: #3B3D39;
+            --primary: #181818;
+            --on-primary: #FFFFFF;
+            --accent: #202020;
+            --hover: #EAE8E0;
+            --active: #868584;
+            --track: #E6E5E3;
+            --bookmark: #3A3A3A;
+            --hourglass: #8A8F87;
+            --shadow: none;
+            --font-display: "Songti SC", "STSong", "SimSun", Georgia, serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            --font-body: -apple-system, "Segoe UI", "Microsoft YaHei", "Microsoft YaHei UI", sans-serif;
+            /* legacy names kept as aliases so any older rules follow the new palette */
+            --pink: var(--track);
+            --pink-dark: var(--accent);
+            --pink-light: var(--hover);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html, body { height: 100%; }
         body {
-            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "黑体", "SimSun", "ZQKNNY", sans-serif;
-            background: url('images/beijin1.jpg') no-repeat center center fixed;
-            background-size: cover;
-            min-height: 100vh;
-            padding-top: var(--nav-offset);
-            color: var(--text-dark);
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.6;
+            padding-top: 0;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
         }
+        a { color: inherit; text-decoration: none; }
 
-        /* 导航栏 */
-        nav {
-            width: 100%;
-            position: fixed;
-            top: 0;
-            z-index: 999;
-            background: #fff;
-            border-bottom: 2px solid #000;
-        }
-        nav .links {
+        /* ---- App shell: titlebar + ribbon ---- */
+        .app { display: flex; flex-direction: column; height: 100vh; }
+        .titlebar {
+            height: 34px;
+            flex: 0 0 auto;
+            background: var(--bg);
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            list-style: none;
-            padding: 8px 16px;
-            margin: 0;
-            gap: 12px;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-mid);
+            border-bottom: 1px solid var(--line);
+            user-select: none;
         }
-        nav .links li a {
-            display: inline-block;
-            padding: 8px 32px;
-            border-radius: 32px;
-            border: 1px solid #000;
-            font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
-            color: #fff;
-            text-shadow: 0 0 3px rgba(0,0,0,0.5);
-            transition: filter 0.2s;
-            cursor: pointer;
-        }
-        nav .links li a:hover { filter: brightness(0.85); }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot.r { background: #ff5f56; }
+        .dot.y { background: #ffbd2e; }
+        .dot.g { background: #27c93f; }
+        .titlebar .name { margin-left: 6px; font-weight: 600; color: var(--text-mid); letter-spacing: 0.02em; }
 
-        /* 左侧栏 */
-        .left-col {
-            position: fixed;
-            left: 20px;
-            top: var(--nav-offset);
-            width: var(--sidebar-width);
-            z-index: 950;
-        }
-        .profile-card {
-            background: var(--bg-sidebar);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: var(--shadow);
-        }
-        .profile-avatar {
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .profile-avatar img {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--border-color);
-        }
-        .profile-name { font-size: 18px; font-weight: bold; text-align: center; }
-        .profile-signature { font-size: 11px; text-align: center; color: var(--text-mid); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-color); }
+        .shell { flex: 1; display: flex; min-height: 0; }
 
-        /* 播放器 */
-        .player {
-            margin: 16px 0 12px;
-            text-align: center;
+        .ribbon {
+            width: 54px;
+            flex: 0 0 auto;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            gap: 2px;
+            border-right: 1px solid var(--line);
+            z-index: 20;
         }
-        .vinyl {
-            position: relative;
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 8px;
+        .rbtn {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at 35% 35%, #222, #111);
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: 0.15s;
+            position: relative;
+        }
+        .rbtn:hover { background: var(--hover); color: var(--text); }
+        .rbtn.active { background: var(--primary); color: var(--on-primary); }
+        .rbtn svg { width: 21px; height: 21px; display: block; }
+        .tip {
+            position: absolute;
+            left: 48px;
+            background: #000;
+            color: #FFFFFF;
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.12s;
+            z-index: 60;
+        }
+        .rbtn:hover .tip { opacity: 1; }
+        .spacer { flex: 1; }
+
+        /* Ribbon music widget: a small vinyl button; hover opens the controls */
+        .rbgm { position: relative; margin-top: 2px; }
+        .rbgm-btn { padding: 0; background: transparent; border: 0; font: inherit; }
+        .vinyl.vinyl-mini { width: 30px; height: 30px; margin: 0; box-shadow: 0 0 0 2px var(--hover), 0 0 0 3px var(--line); }
+        .vinyl.vinyl-mini .vinyl-center-img { width: 16px; height: 16px; border-width: 1px; }
+        .rbgm-pop {
+            position: absolute;
+            left: calc(100% + 8px);
+            bottom: -2px;
+            width: 214px;
+            padding: 12px 14px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(24, 24, 24, 0.10);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-6px);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+            z-index: 70;
+        }
+        .rbgm-pop::before { content: ""; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; }
+        .rbgm:hover .rbgm-pop, .rbgm:has(:focus-visible) .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        @media (hover: none) {
+            .rbgm:focus-within .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        }
+        .rbgm-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
+        .rbgm-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
+        .rbgm .song-title { max-width: 100%; }
+        .rbgm .player-controls { justify-content: flex-start; margin-bottom: 0; }
+
+        .main { flex: 1; min-width: 0; display: flex; }
+        .view { flex: 1; overflow: auto; padding: 26px 34px 44px; }
+        .wrap { width: 100%; max-width: 1520px; margin: 0 auto; }
+
+        /* ---- Page head ---- */
+        .vhead { margin-bottom: 18px; }
+        .vhead .headtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+        .vhead h1 {
+            font-family: var(--font-display);
+            font-size: 34px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            line-height: 1.1;
+        }
+        .ledger-eyebrow {
+            margin-top: 8px;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* ---- Overview lead ---- */
+        .overview-lead {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 28px;
+            padding: 4px 0 20px;
+            border-bottom: 1px solid var(--line);
+        }
+        .section-index {
+            display: block;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+        .overview-lead h2 {
+            margin: 9px 0 7px;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        .overview-lead p { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.7; }
+        .lead-total {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 248px;
+            padding-left: 25px;
+            border-left: 1px solid var(--line);
+        }
+        .clock-box { min-width: 0; }
+        .clock-label {
+            display: block;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .clock-time {
+            display: block;
+            margin-top: 6px;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 600;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+        }
+        .clock-date {
+            display: block;
+            margin-top: 8px;
+            color: var(--text-mid);
+            font-size: 11px;
+            font-style: normal;
+        }
+
+        /* ---- Hourglass: sand drains top -> bottom, then the glass flips ---- */
+        .hourglass {
+            width: 30px;
+            height: 44px;
+            flex: 0 0 auto;
+            color: var(--ink);
+        }
+        .hourglass svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .hg-rot { transform-box: view-box; transform-origin: 50% 50%; transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+        .hourglass.flipped .hg-rot { transform: rotate(180deg); }
+        .hg-bar { fill: var(--ink); }
+        .hg-glass { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .hg-sand { fill: var(--hourglass); transform-box: fill-box; transform-origin: 50% 100%; }
+        .hourglass.flipped .hg-sand { transform-origin: 50% 0%; }
+        .hg-sand.sand-a { animation: hgShrink 30s linear infinite; }
+        .hg-sand.sand-b { animation: hgGrow 30s linear infinite; }
+        .hourglass.flipped .hg-sand.sand-a { animation-name: hgGrow; }
+        .hourglass.flipped .hg-sand.sand-b { animation-name: hgShrink; }
+        .hg-stream { fill: var(--hourglass); animation: hgStream 30s linear infinite; }
+        @keyframes hgShrink { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+        @keyframes hgGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        @keyframes hgStream { 0% { opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* ---- Stat tiles ---- */
+        .statgrid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .kpi {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .kpi .n {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi .n small {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-mid);
+            margin-left: 5px;
+        }
+        .kpi .k { margin-top: 6px; color: var(--text-mid); font-size: 12px; }
+
+        [hidden] { display: none !important; }
+
+        /* ---- Check-in heatmap ---- */
+        .heatmap-sheet { --hm-cell: 12px; --hm-gap: 3px; }
+        @media (min-width: 1101px) and (max-width: 1429px) {
+            .heatmap-sheet { --hm-cell: clamp(8.5px, calc(100vw / 80 - 5px), 12px); --hm-gap: 2px; }
+        }
+        .heatmap-wrap { margin-top: 14px; overflow-x: auto; padding-bottom: 2px; }
+        .hm-body { display: flex; gap: 6px; align-items: flex-start; min-width: max-content; }
+        .hm-days { display: grid; grid-template-rows: repeat(7, var(--hm-cell)); gap: var(--hm-gap); width: 14px; flex: 0 0 14px; margin-top: 18px; color: var(--text-light); font-family: var(--font-mono); font-size: 9px; line-height: var(--hm-cell); text-align: right; }
+        .hm-main { min-width: max-content; }
+        .hm-months { display: flex; gap: var(--hm-gap); height: 15px; margin-bottom: 3px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10px; }
+        .hm-months span { flex: 0 0 var(--hm-cell); width: var(--hm-cell); white-space: nowrap; }
+        .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--hm-cell)); gap: var(--hm-gap); min-width: max-content; }
+        .hm-cell { width: var(--hm-cell); height: var(--hm-cell); border-radius: 2px; background: var(--rule-soft); }
+        .hm-cell.l1 { background: #E2E2E2; }
+        .hm-cell.l2 { background: #D4D4D4; }
+        .hm-cell.l3 { background: #C6C6C6; }
+        .hm-cell.l4 { background: #3A3A3A; }
+        .heatmap-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--text-light); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; }
+        .hm-legend { display: inline-flex; align-items: center; gap: 3px; }
+        .hm-legend .hm-cell { width: 9px; height: 9px; }
+
+        /* ---- Sheets (bento grid) ---- */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .bento > .heatmap-sheet, .bento > .updates-sheet { grid-column: span 2; }
+        .bento > .notice-sheet { grid-column: span 3; }
+        .sheet {
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg-card);
+        }
+        .sheet-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .sheet-head h3 {
+            margin: 7px 0 0;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 600;
+        }
+        .sheet-note {
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        a.sheet-note:hover { color: var(--ink); }
+
+        /* Profile sheet */
+        .profile-body { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+        .profile-photo {
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
-            box-shadow: 0 0 0 4px #444, 0 0 0 6px #888;
+            object-fit: cover;
+            border: 1px solid var(--line);
+            padding: 2px;
+            background: var(--bg);
+            flex: 0 0 auto;
         }
-        .vinyl.playing {
-            animation: spin 5s linear infinite;
+        .profile-name {
+            text-align: left;
+            font-family: var(--font-display);
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
         }
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
+        .profile-sign { margin-top: 4px; color: var(--text-mid); font-size: 13px; }
+        .contact-list {
+            margin-top: 16px;
+            border-top: 1px solid var(--rule-soft);
+            padding-top: 6px;
+            display: flex;
+            flex-direction: column;
         }
+        .contact-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--rule-soft);
+            color: var(--text);
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .contact-list a:last-child { border-bottom: 0; }
+        .contact-list a:hover { color: var(--ink); }
+        .contact-label { color: var(--text-mid); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+        .contact-go { margin-left: auto; color: var(--text-mid); font-size: 12px; }
+
+        /* Player sheet */
+        .player { margin: 16px 0 0; text-align: center; }
+        .vinyl {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 35% 35%, #2b2b2b, #141414);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px var(--hover), 0 0 0 6px var(--line);
+        }
+        .vinyl.playing { animation: spin 5s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
         .vinyl-center-img {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             border: 2px solid rgba(255,255,255,0.9);
             object-fit: cover;
             background: #fff;
         }
-        .player-controls {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 6px;
-        }
+        .player-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
         .player-controls button {
-            background: var(--pink-light);
-            border: 1px solid var(--border-color);
+            background: transparent;
+            border: 1px solid var(--line);
             border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            font-size: 14px;
+            width: 34px;
+            height: 34px;
+            font-size: 12px;
+            line-height: 1;
             cursor: pointer;
-            transition: 0.2s;
+            color: var(--ink);
+            transition: 0.15s;
         }
-        .player-controls button:hover { background: var(--pink); }
+        .player-controls button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--on-primary);
+        }
+        .song-line { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .song-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
         .song-title {
-            font-size: 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
             color: var(--text-mid);
-            text-align: center;
-            background: var(--bg-card);
-            padding: 2px 8px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
+            background: var(--bg);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
             display: inline-block;
-            max-width: 180px;
+            max-width: 170px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        /* 联系方式 */
-        .contact-info {
-            margin-top: 16px;
-            text-align: center;
-            font-size: 12px;
-            border-top: 1px dashed var(--border-color);
-            padding-top: 12px;
-        }
-        .contact-info p {
-            margin: 6px 0;
-        }
-        .contact-info a {
-            color: var(--pink-dark);
-            text-decoration: none;
-        }
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        /* 右侧内容区 */
-        .right-col {
-            margin-left: calc(var(--sidebar-width) + 40px);
-            margin-right: 20px;
-            max-width: 1400px;
-        }
-        .page-header {
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .page-header h2 {
-            font-size: 24px;
-            display: inline-block;
-            background: var(--pink-light);
-            padding: 4px 20px;
-            border-radius: 30px;
-            border: 1px solid var(--border-color);
-        }
-        .search-bar {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 30px;
-            padding: 6px 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .search-bar input {
-            border: none;
-            background: none;
-            outline: none;
-            font-size: 13px;
-            width: 180px;
-        }
-
-        /* 网格布局：每行2个卡片 */
-        .posts-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            align-items: start;
-        }
-
-        /* 卡片样式 - 自适应宽度，高度由内容撑开 */
-        .post-card-item {
-            display: flex;
-            flex-direction: row;
-            background: var(--bg-card);
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
+        /* Calendar sheet */
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 14px; }
+        .cal-header button {
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            padding: 0;
             cursor: pointer;
-            box-shadow: var(--shadow);
-            height: auto;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text-mid);
+            transition: 0.15s;
         }
-        .post-card-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
-        }
-
-        /* 封面图区域：固定宽度40%，高度100%由父级决定，背景图覆盖 */
-        .post-card-cover {
-            width: 40%;
-            flex-shrink: 0;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            /* 使用 padding-top 撑开高度会破坏flex，改为显式高度 */
-            /* 为了保持比例，使用 min-height 和背景图比例，这里简单用 200px */
-            min-height: 200px;
-            /* 如果希望图片区域自适应高度，可以不用设置固定高度，直接用背景覆盖 */
-            /* 但为了卡片整体美观，设置最小高度，内容多时自动撑开 */
-        }
-
-        .post-card-info {
-            flex: 1;
-            padding: 1.5rem;
+        .cal-header button:hover { background: var(--hover); color: var(--ink); }
+        #compactMonthYear { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }
+        .weekdays-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+        .weekday { text-align: center; font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--text-mid); padding: 4px 0; }
+        .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .calendar-day {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-        }
-        .post-card-title {
-            font-size: 1.4rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            line-height: 1.3;
-        }
-        .post-card-meta {
-            font-size: 0.85rem;
-            color: var(--text-mid);
-            margin-bottom: 0.8rem;
-        }
-        .post-card-summary {
-            font-size: 0.9rem;
-            line-height: 1.5;
-            color: var(--text-dark);
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 4;
-            line-clamp: 4;
-            overflow: hidden;
-        }
-
-        .pagination {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 30px;
-        }
-        .pagination button, .pagination .page-number {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 6px 14px;
-            border-radius: 24px;
+            align-items: center;
+            gap: 1px;
+            text-align: center;
+            padding: 5px 0 4px;
+            background: transparent;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 13px;
+            line-height: 1.3;
+            border: 1px solid transparent;
+            color: var(--text);
+            transition: 0.13s;
         }
-        .pagination .page-number.active {
-            background: var(--pink);
-            color: #fff;
+        .calendar-day:hover { background: var(--hover); }
+        .calendar-day .cal-sub { color: var(--text-light); font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; }
+        .calendar-day .cal-sub.is-fest { color: var(--bookmark); font-family: var(--font-body); font-size: 10px; }
+        .calendar-day.today { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+        .calendar-day.today .cal-sub { color: var(--on-primary); opacity: 0.72; }
+
+        /* Notice sheet: a three-up strip on wide screens, stacked below 900px */
+        .notice-list { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .notice-list p {
+            padding: 0 22px;
+            border-left: 1px solid var(--rule-soft);
+            color: var(--text-mid);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .notice-list p:first-child { padding-left: 0; border-left: 0; }
+        @media (max-width: 900px) {
+            .notice-list { grid-template-columns: 1fr; }
+            .notice-list p { padding: 10px 0; border-left: 0; border-top: 1px solid var(--rule-soft); }
+            .notice-list p:first-child { border-top: 0; padding-top: 0; }
         }
 
-        /* 响应式：当屏幕宽度小于 900px 时，改为单列布局 */
-        @media (max-width: 900px) {
-            .posts-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .post-card-cover {
-                width: 35%;
-                min-height: 180px;
-            }
-            .post-card-title {
-                font-size: 1.2rem;
-            }
-            .post-card-summary {
-                font-size: 0.85rem;
-                -webkit-line-clamp: 3;
-                line-clamp: 3;
-            }
+        /* Moments sheet */
+        #momentsContainer { margin-top: 10px; }
+        .moment-item { padding: 14px 0; border-top: 1px solid var(--rule-soft); }
+        .moment-item:first-child { border-top: 0; padding-top: 4px; }
+        .moment-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .moment-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 1px solid var(--line);
+            flex: 0 0 auto;
         }
-        /* 手机端优化 */
-        @media (max-width: 800px) {
-            .left-col { display: none; }
-            .right-col { margin-left: 20px; }
+        .moment-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .moment-info { flex: 1; min-width: 0; }
+        .moment-nickname { font-weight: 600; font-size: 15px; color: var(--text); }
+        .moment-time { font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); margin-top: 2px; }
+        .moment-content { font-size: 14px; line-height: 1.7; margin-bottom: 10px; color: var(--text); }
+        .moment-images { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .moment-images img { max-width: calc(33% - 8px); border-radius: 8px; border: 1px solid var(--line); cursor: pointer; transition: transform 0.2s; }
+        .moment-images img:hover { transform: scale(1.02); }
+        .moment-stats { font-size: 12px; color: var(--text-light); }
+        .moments-more { text-align: center; margin-top: 12px; }
+        .moments-more a {
+            display: inline-block;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 13px;
+            border: 1px solid var(--line);
+            transition: 0.15s;
         }
-        @media (max-width: 600px) {
-            .post-card-item {
-                flex-direction: column;
-            }
-            .post-card-cover {
-                width: 100%;
-                height: 180px;
-                min-height: auto;
-            }
-            .post-card-info {
-                padding: 1rem;
-            }
-            .post-card-title {
-                font-size: 1.1rem;
-            }
-            .post-card-summary {
-                font-size: 0.8rem;
-                -webkit-line-clamp: 3;
-                line-clamp: 3;
-            }
+        .moments-more a:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+        /* Updates sheet */
+        .updates-list { margin-top: 10px; }
+        .update-item { display: flex; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule-soft); }
+        .update-item:first-child { border-top: 0; padding-top: 4px; }
+        .update-date { flex: 0 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); letter-spacing: 0.02em; }
+        .update-title { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+        .update-hash { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+        .updates-empty { padding: 12px 0; color: var(--text-light); font-size: 13px; }
+
+        @media (max-width: 1100px) {
+            .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: span 2; }
         }
-        @media (max-width: 768px) {
-            nav .links li a { padding: 6px 20px; font-size: 12px; }
+        @media (max-width: 640px) {
+            .view { padding: 18px 14px 30px; }
+            .ribbon { width: 46px; }
+            .rbtn { width: 36px; height: 36px; }
+            .rbtn svg { width: 18px; height: 18px; }
+            .tip { display: none; }
+            .sheet { padding: 16px; }
+            .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .bento { grid-template-columns: 1fr; }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: auto; }
+            .update-hash { display: none; }
+            .overview-lead { grid-template-columns: 1fr; gap: 16px; }
+            .lead-total { min-width: 0; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--line); justify-content: space-between; }
+            .vhead h1 { font-size: 28px; }
+        }
+
+        /* ================= 帖子站 v3 (editorial) ================= */
+        .pl-wrap { max-width: 1200px; margin: 0 auto; }
+
+        /* header stats (same figure style as the project hub) */
+        .hstats { display: flex; align-items: flex-end; gap: 18px; }
+        .hstats-main { display: flex; align-items: flex-end; gap: 8px; }
+        .hstats-main b { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: .85; }
+        .hstats-main span { font-family: var(--font-mono); font-size: 9.5px; line-height: 1.5; letter-spacing: .06em; color: var(--text-mid); padding-bottom: 2px; }
+        .hstats-side { display: flex; gap: 16px; padding-left: 18px; border-left: 1px solid var(--line); }
+        .hstats-side b { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1; }
+        .hstats-side span { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-mid); white-space: nowrap; }
+
+        .ps-back { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--text-mid); font-family: var(--font-body); font-size: 12.5px; text-decoration: none; transition: border-color .15s, color .15s; }
+        .ps-back:hover { border-color: var(--ink); color: var(--ink); }
+        .ps-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+        /* motion: staggered title reveal + view fade (restrained, one-shot) */
+        .rv-ch { display: inline-block; white-space: pre; animation: rvUp .62s cubic-bezier(.22,.8,.28,1) both; }
+        @keyframes rvUp { from { opacity: 0; transform: translateY(.42em); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+        @keyframes plFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .pl-anim { animation: plFade .4s cubic-bezier(.22,.8,.28,1) both; }
+        @media (prefers-reduced-motion: reduce) { .rv-ch { animation: none; } .pl-anim { animation: none; } }
+
+        /* ---------- list page: sections rail + main ---------- */
+        .pl-layout { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 30px; align-items: start; }
+        .pl-side { position: sticky; top: 16px; display: flex; flex-direction: column; }
+        .pl-side-k { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--text-mid); }
+        .pl-side-k .pl-chev { flex: 0 0 20px; width: 20px; height: 20px; margin: -4px -4px -4px 0; font-size: 9px; color: var(--text-mid); }
+        .pl-tabs { position: relative; display: flex; flex-direction: column; gap: 4px; }
+        .pl-ind { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; background: var(--primary); pointer-events: none; opacity: 0; }
+        .pl-ind.is-live { transition: transform .34s cubic-bezier(.25,.8,.3,1), width .34s cubic-bezier(.25,.8,.3,1), height .34s cubic-bezier(.25,.8,.3,1); }
+        .pl-tab { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 13px; border: 1px solid transparent; border-radius: 999px; color: var(--text-mid); font-size: 13px; text-decoration: none; transition: color .2s, border-color .15s; }
+        .pl-tab:hover { background: var(--hover); color: var(--ink); }
+        .pl-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .pl-tab.is-on { border-color: transparent; color: var(--on-primary); }
+        .pl-tab.is-on:hover { background: transparent; color: var(--on-primary); }
+        .pl-tab b { font-family: var(--font-mono); font-size: 10.5px; font-weight: 400; opacity: .7; }
+        .pl-tab.pl-sub { padding-left: 25px; font-size: 12.5px; }
+        .pl-tab.pl-sub::before { content: ""; width: 8px; height: 1px; margin-left: -12px; background: currentColor; opacity: .45; flex: 0 0 auto; }
+        .pl-group { display: flex; flex-direction: column; gap: 4px; }
+        .pl-tab.pl-parent { padding-right: 6px; }
+        .pl-parent-a { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
+        .pl-parent-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 999px; }
+        .pl-chev { flex: 0 0 22px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 10px; line-height: 1; cursor: pointer; transition: transform .22s, background .15s; }
+        .pl-chev:hover { background: rgba(0,0,0,.08); }
+        .pl-tab.is-on .pl-chev:hover { background: rgba(255,255,255,.18); }
+        .pl-chev[aria-expanded="false"] { transform: rotate(-90deg); }
+        .pl-children-wrap { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .28s cubic-bezier(.25,.8,.3,1); }
+        .pl-children-wrap.is-collapsed { grid-template-rows: 0fr; }
+        .pl-children { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 4px; }
+        .pl-tab[hidden], .pl-more[hidden], .pl-nomatch[hidden] { display: none; }
+        .pl-filter-row { padding: 0 0 4px; }
+        .pl-filter { width: 100%; box-sizing: border-box; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); font-family: var(--font-body); font-size: 12px; color: var(--text); outline: none; }
+        .pl-filter::placeholder { color: var(--text-light); }
+        .pl-filter:focus { border-color: var(--ink); }
+        .pl-more { display: block; width: 100%; margin-top: 2px; padding: 5px 12px; border: 1px dashed var(--line); border-radius: 999px; background: transparent; font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; color: var(--text-mid); text-align: center; cursor: pointer; }
+        .pl-more:hover { border-color: var(--ink); color: var(--ink); }
+        .pl-nomatch { padding: 6px 25px; font-size: 12px; color: var(--text-light); }
+        .pl-side-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule-soft); font-family: var(--font-mono); font-size: 10px; line-height: 1.7; color: var(--text-light); }
+
+        .pl-main { min-width: 0; }
+        .pl-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 22px; }
+        .pl-types { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .pl-type { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); font-family: var(--font-body); font-size: 12px; color: var(--text-mid); cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+        .pl-type:hover { border-color: var(--ink); color: var(--ink); }
+        .pl-type:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .pl-type.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+        .pl-type b { font-family: var(--font-mono); font-size: 10px; font-weight: 400; opacity: .7; }
+        .pl-searchbar { display: flex; align-items: center; gap: 10px; flex: 1 1 200px; min-width: 0; margin: 0; }
+        .pl-search { flex: 1 1 auto; min-width: 0; padding: 9px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-family: var(--font-body); font-size: 14px; color: var(--text); outline: none; transition: border-color .15s; }
+        .pl-search::placeholder { color: var(--text-light); }
+        .pl-search:focus { border-bottom-color: var(--ink); }
+        .pl-empty { padding: 40px 0; text-align: center; font-size: 13px; color: var(--text-mid); }
+        .pl-empty a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+        .pl-empty a:hover { text-decoration-color: var(--ink); }
+        .pl-lead { margin: 10px 0 0; font-size: 13px; color: var(--text-mid); }
+        .pl-kbd { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); padding: 1px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-card); font-family: var(--font-mono); font-size: 10px; color: var(--text-light); pointer-events: none; }
+        .pl-searchbar { position: relative; }
+
+        /* list page motion layer: scroll reveal, featured spotlight, hover preview card */
+        .pl-reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s cubic-bezier(.22,.8,.28,1), transform .55s cubic-bezier(.22,.8,.28,1); transition-delay: calc(var(--d, 0) * 1ms); }
+        .pl-reveal.is-in { opacity: 1; transform: none; }
+        .pf { position: relative; overflow: hidden; }
+        .pf::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 72%) var(--my, 26%), rgba(255,255,255,.85), transparent 62%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+        .pf:hover::before { opacity: 1; }
+        .pf-main, .pf-cover { position: relative; z-index: 1; }
+        .pf-go { transition: transform .18s ease-out; }
+        .pv-card { position: fixed; top: 0; left: 0; z-index: 50; display: flex; gap: 12px; width: 300px; padding: 12px; background: var(--bg-card); border: 1px solid var(--ink); border-radius: 14px; box-shadow: 0 18px 44px rgba(24,24,24,.16); pointer-events: none; opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .16s ease, transform .16s ease; }
+        .pv-card.is-on { opacity: 1; transform: none; }
+        .pv-thumb { flex: 0 0 56px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+        .pv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .pv-thumb img.is-tile { width: auto; height: 78%; max-width: 84%; object-fit: contain; border-radius: 4px; }
+        .pv-thumb.pv-thumb-date { background: linear-gradient(135deg, var(--bg) 0%, var(--hover) 100%); font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--text-mid); }
+        .pv-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .pv-top { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-mid); }
+        .pv-chip { padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 9px; white-space: nowrap; }
+        .pv-title { font-family: var(--font-display); font-size: 16px; font-weight: 600; line-height: 1.3; }
+        .pv-sum { font-size: 11.5px; line-height: 1.5; color: var(--text-mid); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .pv-go { margin-top: 3px; font-size: 11px; color: var(--text-mid); }
+        @media (max-width: 900px), (hover: none) { .pv-card { display: none; } .pl-kbd { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .pl-reveal { opacity: 1; transform: none; transition: none; } .pf::before { display: none; } .pf-go { transition: none; } }
+
+        /* featured story */
+        .pf { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: stretch; margin-bottom: 32px; padding: 26px 28px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s, box-shadow .2s; }
+        .pf:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 16px 36px rgba(24,24,24,.08); }
+        .pf:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .pf-main { display: flex; flex-direction: column; min-width: 0; }
+        .pf-kicker { display: flex; align-items: center; gap: 10px; }
+        .pf-kick-t { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: var(--text-mid); }
+        .pf-title { margin: 14px 0 0; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.22; text-wrap: balance; }
+        .pf-sum { margin: 12px 0 16px; font-size: 14px; line-height: 1.75; color: var(--text-mid); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .pf-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 18px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-mid); }
+        .pf-go { margin-top: auto; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px; background: var(--ink); color: var(--on-primary); font-size: 13px; }
+        .pf-go i { font-style: normal; font-family: var(--font-mono); font-size: 12px; transition: transform .15s; }
+        .pf:hover .pf-go i { transform: translateX(3px); }
+        .pf-cover { position: relative; display: flex; align-items: center; justify-content: center; height: 236px; border: 1px solid var(--rule-soft); border-radius: 12px; overflow: hidden; background: var(--bg); }
+        .pf-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .pf-cover img.is-tile { width: auto; height: 82%; max-width: 84%; object-fit: contain; border-radius: 12px; box-shadow: 0 10px 26px rgba(24,24,24,.18); }
+        .pf.pf-noimg { grid-template-columns: minmax(0, 1fr); }
+
+        /* index list: month labels + date-column rows */
+        .pi-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 8px; }
+        .pi-head h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.2; }
+        .pl-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-mid); white-space: nowrap; }
+        .pi-month { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 30px 0 8px; padding: 0 8px; }
+        .pi-month:first-child { margin-top: 8px; }
+        .pi-month span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; color: var(--text-mid); text-transform: uppercase; }
+        .pi-month i { font-style: normal; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-light); }
+        .pi-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+        .pi-list li { border-bottom: 1px solid var(--line); }
+        .pi-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 60px 16px; align-items: center; gap: 18px; margin: 0 -8px; padding: 19px 8px; border-radius: 10px; text-decoration: none; color: inherit; transition: background .15s; }
+        .pi-row:hover { background: var(--hover); }
+        .pi-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+        .pi-date { display: flex; flex-direction: column; gap: 3px; font-family: var(--font-mono); line-height: 1.15; }
+        .pi-date b { font-weight: 500; font-size: 11.5px; letter-spacing: .05em; color: var(--text-mid); }
+        .pi-date i { font-style: normal; font-size: 9.5px; letter-spacing: .1em; color: var(--text-light); }
+        .pi-main { min-width: 0; }
+        .pi-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-family: var(--font-mono); font-size: 10px; color: var(--text-mid); }
+        .pi-chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); font-size: 9.5px; letter-spacing: .04em; white-space: nowrap; }
+        .pi-title { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.28; text-wrap: balance; }
+        .pi-sum { display: -webkit-box; margin-top: 5px; font-size: 13px; line-height: 1.65; color: var(--text-mid); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .pi-thumb { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+        .pi-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .pi-thumb img.is-tile { width: auto; height: 78%; max-width: 84%; object-fit: contain; border-radius: 5px; }
+        .pi-thumb-none { visibility: hidden; }
+        .pi-arrow { text-align: right; font-family: var(--font-mono); font-size: 14px; color: var(--text-light); transition: transform .15s, color .15s; }
+        .pi-row:hover .pi-arrow { color: var(--ink); transform: translateX(3px); }
+        .pi-row:hover .pi-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+
+        /* ---------- detail page: reading page ---------- */
+        .pd-progress { position: sticky; top: 0; z-index: 9; height: 2px; margin: -26px -34px 24px; background: transparent; pointer-events: none; }
+        .pd-progress i { display: block; height: 100%; width: 0; background: var(--ink); }
+        .pd-wrap { max-width: 1080px; margin: 0 auto; }
+        .pd-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+        .pd-badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--text-mid); }
+        .pd-layout { display: grid; grid-template-columns: 200px minmax(0, 760px); gap: 34px; justify-content: center; align-items: start; }
+        .pd-rail { position: sticky; top: 20px; padding-top: 6px; }
+        .pd-rail.is-empty { visibility: hidden; }
+        .pd-rail .is-empty { display: none; }
+        .pd-rail-k { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--text-mid); }
+        .pd-toc { display: flex; flex-direction: column; }
+        .pd-toc a { display: block; padding: 5px 0 5px 12px; border-left: 1px solid var(--rule-soft); font-size: 12.5px; line-height: 1.5; color: var(--text-mid); text-decoration: none; transition: color .15s, border-color .15s; }
+        .pd-toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+        .pd-toc a.pd-toc-h3 { padding-left: 24px; font-size: 12px; color: var(--text-light); }
+        .pd-toc a.is-on { color: var(--ink); border-left-color: var(--ink); }
+        .pd-rail-info { display: flex; flex-direction: column; gap: 2px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--rule-soft); font-family: var(--font-mono); font-size: 10px; line-height: 1.9; color: var(--text-light); }
+        .pd-rail-info b { margin-right: 6px; color: var(--text-mid); font-weight: 400; }
+
+        .pd-col { min-width: 0; }
+        .pd-hero { padding: 4px 0 24px; border-bottom: 1px solid var(--line); }
+        .pd-hero h1 { margin: 12px 0 0; font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1.16; text-wrap: balance; }
+        .pd-lead { margin: 14px 0 0; max-width: 64ch; font-family: var(--font-display); font-size: 17.5px; font-style: italic; line-height: 1.7; color: var(--text-mid); }
+        .pd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 16px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-mid); }
+        .pd-toc-m { display: none; margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); }
+        .pd-toc-m summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--text-mid); }
+        .pd-toc-m summary::-webkit-details-marker { display: none; }
+        .pd-toc-m summary i { font-style: normal; transition: transform .15s; }
+        .pd-toc-m[open] summary i { transform: rotate(90deg); }
+        .pd-toc-m .pd-toc { padding: 2px 10px 10px; }
+
+        .pd-cover { display: none; align-items: center; justify-content: center; height: 340px; margin: 24px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg); }
+        .pd-cover.is-on { display: flex; }
+        .pd-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .pd-cover img.is-tile { width: auto; height: 78%; max-width: 70%; object-fit: contain; border-radius: 14px; box-shadow: 0 14px 34px rgba(24,24,24,.2); }
+
+        .pd-article { padding: 28px 0 8px; font-size: 16px; line-height: 1.95; color: var(--text); overflow-wrap: break-word; }
+        .pd-article h2 { margin: 36px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft); font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.3; }
+        .pd-article h2:first-child { margin-top: 4px; }
+        .pd-article h3 { margin: 24px 0 8px; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.4; }
+        .pd-article p { margin: 14px 0; }
+        .pd-article ul, .pd-article ol { margin: 14px 0 14px 24px; }
+        .pd-article li { margin: 6px 0; }
+        .pd-article a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+        .pd-article a:hover { text-decoration-color: var(--ink); }
+        .pd-article img { display: block; max-width: 100%; height: auto; margin: 20px 0; border-radius: 12px; }
+        .pd-article hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 24px 0; }
+        .pd-article strong { font-weight: 600; }
+        .pd-article code { font-family: var(--font-mono); font-size: 13px; background: var(--hover); padding: 1px 6px; border-radius: 4px; }
+        .pd-article pre { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); overflow: auto; font-size: 13px; line-height: 1.65; }
+        .pd-article pre code { background: none; padding: 0; }
+        .pd-article blockquote { margin: 18px 0; padding: 10px 18px; border-left: 2px solid var(--ink); background: var(--bg-card); border-radius: 0 10px 10px 0; color: var(--text-mid); }
+        .pd-article table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+        .pd-article th, .pd-article td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.65; }
+        .pd-article th { background: var(--bg-card); font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--text-mid); }
+        .pd-article .pl-empty { padding: 20px 0; }
+
+        .pd-foot { margin-top: 34px; }
+        .pd-copy { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 16px 0 0; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+        .pd-copy a { color: var(--text-light); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-soft); }
+        .pd-copy a:hover { color: var(--ink); }
+        .ps-pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--line); }
+        .ps-pn:empty { display: none; }
+        .ps-pn a { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 20px 18px 8px 2px; color: inherit; text-decoration: none; }
+        .ps-pn a.ps-pn-next { text-align: right; align-items: flex-end; padding: 20px 2px 8px 18px; }
+        .ps-pn a.ps-pn-skip { visibility: hidden; }
+        .ps-pn-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; color: var(--text-mid); }
+        .ps-pn-t { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.32; transition: color .15s; }
+        .ps-pn a:hover .ps-pn-t { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+        .pd-totop { margin: 26px 0 0; text-align: center; }
+        .pd-totop a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 18px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); text-decoration: none; transition: border-color .15s, color .15s; }
+        .pd-totop a:hover { border-color: var(--ink); color: var(--ink); }
+
+        /* content modes: gallery / note (article is the default reading page) */
+        .pd-wrap.mode-gallery .pd-layout { grid-template-columns: minmax(0, 860px); }
+        .pd-wrap.mode-note .pd-layout { grid-template-columns: minmax(0, 760px); }
+        .pd-wrap.mode-gallery .pd-rail, .pd-wrap.mode-note .pd-rail { display: none; }
+        .pd-wrap.mode-gallery .pd-progress, .pd-wrap.mode-note .pd-progress { display: none; }
+        .pd-wrap.mode-gallery .pd-toc-m, .pd-wrap.mode-note .pd-toc-m { display: none !important; }
+        .pd-wrap.mode-gallery .pd-cover { height: 260px; }
+        .pd-wrap.mode-note .pd-cover { display: none !important; }
+        .pd-wrap.mode-note .pd-hero h1 { font-size: 34px; }
+        .pd-wrap.mode-note .pd-article { padding-top: 18px; font-size: 15.5px; }
+
+        /* gallery: XMind-style image sheets */
+        .pd-article.is-gallery { padding-top: 16px; }
+        .pg-sec { margin: 0 0 30px; }
+        .pg-sec:last-child { margin-bottom: 6px; }
+        .pg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-soft); font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.3; }
+        .pg-h i { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--text-light); }
+        .pg-note { margin: 0 0 14px; font-size: 14px; line-height: 1.8; color: var(--text-mid); }
+        .pg-grid { columns: 2; column-gap: 14px; }
+        .pg-item { margin: 0 0 16px; min-width: 0; break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; }
+        .pg-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-card); cursor: zoom-in; transition: border-color .18s, transform .18s, box-shadow .18s; }
+        .pg-btn:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(24,24,24,.08); }
+        .pg-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .pg-btn img { display: block; width: 100%; height: auto; }
+        .pg-item figcaption { display: flex; align-items: baseline; gap: 8px; margin-top: 7px; font-family: var(--font-mono); font-size: 10px; color: var(--text-mid); }
+        .pg-item figcaption b { font-weight: 500; color: var(--text-light); }
+
+        /* lightbox */
+        .pd-article img.pd-zoomable { cursor: zoom-in; }
+        .pd-lightbox { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(22,20,17,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: lbIn .2s ease; }
+        .pd-lightbox[hidden] { display: none; }
+        @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+        .pd-lb-fig { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; max-width: 94vw; max-height: 92vh; }
+        .pd-lb-fig img { display: block; width: auto; height: auto; max-width: 90vw; max-height: 78vh; border-radius: 10px; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+        .pd-lb-fig figcaption { font-family: var(--font-body); font-size: 13px; color: #EDE9DF; text-align: center; }
+        .pd-lb-count { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: rgba(237,233,223,.6); }
+        .pd-lb-close, .pd-lb-nav { position: fixed; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(20,18,15,.5); color: #F4F3EF; font-size: 22px; line-height: 1; cursor: pointer; transition: background .15s, border-color .15s; }
+        .pd-lb-close:hover, .pd-lb-nav:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+        .pd-lb-close { top: 18px; right: 18px; }
+        .pd-lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+        .pd-lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+        @media (max-width: 1080px) {
+            .pd-layout { grid-template-columns: minmax(0, 760px); }
+            .pd-rail { display: none; }
+            .pd-toc-m:not(.is-empty) { display: block; }
+            .pd-hero h1 { font-size: 38px; }
+        }
+        @media (max-width: 1000px) {
+            .pl-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 22px; }
+            .pf { grid-template-columns: minmax(0, 1fr) 210px; gap: 20px; padding: 20px 22px; }
+            .pf-title { font-size: 28px; }
+            .pf-cover { height: 190px; }
+        }
+        @media (max-width: 780px) {
+            .pl-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .pl-side { position: static; min-width: 0; }
+            .pl-side-k { display: none; }
+            .pl-tabs { flex-direction: row; gap: 6px; max-width: 100%; padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+            .pl-tabs::-webkit-scrollbar { display: none; }
+            .pl-tab { flex: 0 0 auto; white-space: nowrap; padding: 6px 12px; border-color: var(--line); background: var(--bg-card); }
+            .pl-tab.is-on { background: transparent; border-color: transparent; }
+            .pl-tab.pl-sub { padding-left: 12px; }
+            .pl-tab.pl-sub::before { display: none; }
+            .pl-group, .pl-children-wrap, .pl-children { display: contents; }
+            .pl-children-wrap.is-collapsed { display: contents; }
+            .pl-tab.pl-parent { padding-right: 6px; }
+            .pl-parent-a { gap: 6px; }
+            .pl-filter-row, .pl-more, .pl-nomatch { display: none !important; }
+            .pl-side-note { display: none; }
+            .pl-toolbar { gap: 8px; margin-bottom: 16px; }
+            .pl-types { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+            .pl-types::-webkit-scrollbar { display: none; }
+            .pl-type { flex: 0 0 auto; }
+            .pl-searchbar { flex: 1 1 100%; }
+            .pf { grid-template-columns: 1fr; padding: 18px; }
+            .pf-cover { order: -1; height: 190px; }
+        }
+        @media (max-width: 720px) {
+            .vhead .headtop { flex-wrap: wrap; }
+            .hstats { align-items: center; gap: 12px; }
+            .hstats-main b { font-size: 30px; }
+            .hstats-main span { white-space: nowrap; }
+            .hstats-side { padding-left: 12px; gap: 12px; }
+            .pd-progress { margin: -18px -14px 16px; }
+            .pd-hero h1 { font-size: 30px; }
+            .pd-lead { font-size: 15.5px; }
+            .pd-cover { height: 200px; }
+            .pd-article { font-size: 15px; line-height: 1.9; }
+            .pd-article h2 { font-size: 23px; }
+            .pd-article h3 { font-size: 18px; }
+            .pi-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .pi-month { margin: 22px 0 6px; padding: 0 4px; }
+            .pi-row { grid-template-columns: 52px minmax(0, 1fr) 14px; gap: 10px; padding: 15px 4px; margin: 0 -4px; }
+            .pi-thumb { display: none; }
+            .pi-date b { font-size: 10.5px; }
+            .pi-title { font-size: 19px; }
+            .ps-pn { grid-template-columns: 1fr; }
+            .ps-pn a.ps-pn-next { text-align: left; align-items: flex-start; padding: 16px 2px 8px; border-top: 1px solid var(--rule-soft); }
+            .ps-pn a.ps-pn-skip { display: none; }
+            .ps-pn-t { font-size: 19px; }
+            .pg-grid { columns: 1; }
+            .pg-h { font-size: 20px; }
+            .pd-lb-close { top: 10px; right: 10px; }
+            .pd-lb-nav { width: 36px; height: 36px; font-size: 20px; }
+            .pd-lb-prev { left: 8px; }
+            .pd-lb-next { right: 8px; }
         }
     </style>
-<script>/* 站点版本标记 + 数据请求不吃缓存 */
+    <script>/* 站点版本标记 + 数据请求不吃缓存 */
 (function () {
   var _fetch = window.fetch;
   if (_fetch) {
@@ -384,268 +934,708 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
   else paint();
-})();</script></head>
+})();</script>
+    <meta name="description" content="千白分享的帖子：游戏攻略与教程、模组专题合集与记录说明，共收录精选长文与图文攻略。">
+    <link rel="canonical" href="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/posts.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="帖子列表 - 千白分享">
+    <meta property="og:description" content="千白分享的帖子：游戏攻略与教程、模组专题合集与记录说明，共收录精选长文与图文攻略。">
+    <meta property="og:url" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/posts.html">
+    <meta property="og:image" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/images/yonri.jpg">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "千白分享 · 帖子", "url": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/posts.html", "inLanguage": "zh-CN"}</script>
+</head>
 <body>
-    <nav>
-        <ul class="links">
-            <li><a href="https://lingsheqianbai.github.io/index.html" style="background-color: #FF4D4D;">主页</a></li>
-            <li><a href="https://lingsheqianbai.github.io/moments.html" style="background-color: #FFA500;">动态</a></li>
-            <li><a href="https://lingsheqianbai.github.io/projects.html" style="background-color: #FFD700;">项目</a></li>
-            <li><a href="https://lingsheqianbai.github.io/works.html" style="background-color: #32CD32;">作品集</a></li>
-            <li><a href="posts.html" style="background-color: #00CED1;">帖子</a></li>
-            <li><a href="https://lingsheqianbai.github.io/thanks.html" style="background-color: #1E90FF;">致谢</a></li>
-            <li><a href="https://lingsheqianbai.github.io/repo.html" style="background-color: #9370DB;">仓库</a></li>
-        </ul>
-    </nav>
-
-    <div class="left-col">
-        <div class="profile-card">
-            <div class="profile-avatar"><img src="images/lingsheqianbai.jpg" alt="凌社千白"></div>
-            <div class="profile-name">凌社千白</div>
-            <div class="profile-signature">分享 · 记录 · 创造</div>
-            <div class="player">
-                <div class="vinyl" id="vinylDisc"><img src="images/yonri.jpg" alt="友利奈绪" class="vinyl-center-img"></div>
-                <div class="player-controls">
-                    <button id="prevBtn">⏮</button>
-                    <button id="playPauseBtn">▶️</button>
-                    <button id="nextBtn">⏭</button>
-                </div>
-                <div class="song-title" id="songTitle">Morning BGM</div>
-            </div>
-            <div class="contact-info">
-                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank">凌社千白</a></p>
-                <p>🎵 抖音: <a href="https://www.douyin.com/user/self/search/%E5%87%8C%E7%A4%BE%E5%8D%83%E7%99%BD?aid=1f8c5d62-63e5-44e7-b317-8c4aea394ea7&type=general" target="_blank">凌社千白</a></p>
-                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank">凌社千白</a></p>
-            </div>
-            <button class="theme-toggle" id="themeToggle" style="display: none;">🌙 黑夜</button>
+<div class="app">
+  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白分享 · 帖子</span></div>
+  <div class="shell">
+    <aside class="ribbon" aria-label="站点导航">
+      <a class="rbtn" href="https://lingsheqianbai.github.io/index.html" aria-label="主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">主页</span></a>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/moments.html" aria-label="动态"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="tip">动态</span></a>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/projects.html" aria-label="项目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="tip">项目</span></a>
+      <a class="rbtn active" href="posts.html" aria-current="page" aria-label="帖子"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg><span class="tip">帖子</span></a>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/works.html" aria-label="作品集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tip">作品集</span></a>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/thanks.html" aria-label="致谢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="tip">致谢</span></a>
+      <div class="spacer"></div>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/members.html" aria-label="成员"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tip">成员</span></a>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/repo.html" aria-label="仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span class="tip">仓库</span></a>
+      <div class="rbgm" id="ribbonPlayer">
+        <button type="button" class="rbtn rbgm-btn" id="vinylBtn" aria-label="播放或暂停背景音乐">
+          <span class="vinyl vinyl-mini" id="vinylDisc"><img src="images/yonri.jpg" alt="" class="vinyl-center-img"></span>
+        </button>
+        <div class="rbgm-pop" role="group" aria-label="背景音乐播放器">
+          <div class="rbgm-head">
+            <span class="rbgm-kicker">NOW PLAYING</span>
+            <span class="song-title" id="songTitle">—</span>
+          </div>
+          <div class="player-controls">
+            <button type="button" id="prevBtn" aria-label="上一曲">⏮</button>
+            <button type="button" id="playPauseBtn" aria-label="播放或暂停">▶️</button>
+            <button type="button" id="nextBtn" aria-label="下一曲">⏭</button>
+          </div>
         </div>
-    </div>
-
-    <div class="right-col">
-        <div class="page-header">
-            <h2 id="pageTitle">📰 全部帖子</h2>
-            <a href="javascript:history.back()" id="backAllBtn" style="display:none;background:var(--pink-light);border:1px solid var(--border-color);border-radius:24px;padding:6px 16px;cursor:pointer;font-size:13px;text-decoration:none;color:var(--text-dark);">← 返回上一页</a>
-            <div class="search-bar" id="search-bar">
-                <input type="text" id="postSearch" placeholder="搜索帖子...">
-                <span>🔍</span>
-            </div>
-        </div>
-        <div id="postsGrid" class="posts-grid"></div>
-        <div id="pagination" class="pagination"></div>
-    </div>
-
-    <audio id="audioPlayer" preload="auto"></audio>
-
-    <script>
-        // 音乐播放器
-        const playlist = [
-            { title: "Morning BGM", url: "music/morning.mp3" },
-            { title: "Night BGM", url: "music/night.mp3" }
-        ];
-        let currentTrack = 0;
-        const audio = document.getElementById('audioPlayer');
-        const vinyl = document.getElementById('vinylDisc');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const songTitleSpan = document.getElementById('songTitle');
-
-        function loadTrack(index) {
-            const track = playlist[index % playlist.length];
-            audio.src = track.url;
-            songTitleSpan.textContent = track.title;
-            audio.load();
-            if (!audio.paused) {
-                audio.play().catch(()=>{});
-                vinyl.classList.add('playing');
-                playPauseBtn.textContent = '⏸️';
-            } else {
-                playPauseBtn.textContent = '▶️';
-                vinyl.classList.remove('playing');
-            }
-        }
-        playPauseBtn.addEventListener('click', () => {
-            if (audio.paused) {
-                audio.play().then(() => { vinyl.classList.add('playing'); playPauseBtn.textContent = '⏸️'; }).catch(()=>{});
-            } else {
-                audio.pause();
-                vinyl.classList.remove('playing');
-                playPauseBtn.textContent = '▶️';
-            }
-        });
-        prevBtn.addEventListener('click', () => { currentTrack = (currentTrack - 1 + playlist.length) % playlist.length; loadTrack(currentTrack); });
-        nextBtn.addEventListener('click', () => { currentTrack = (currentTrack + 1) % playlist.length; loadTrack(currentTrack); });
-        loadTrack(currentTrack);
-
-        // 加载帖子数据，一页显示10个
-        let allPosts = [];
-        let filteredPosts = [];
-        let currentPage = 1;
-        let searchQuery = '';
-        const PAGE_SIZE = 10;
-
-        // URL 参数
-        const urlParams = new URLSearchParams(window.location.search);
-        const categoryFilter = urlParams.get('filter') || '';
-        const viewMode = urlParams.get('view') || '';
-
-        // 模组卡片视图
-        if (viewMode === 'modcards') {
-            document.getElementById('pageTitle').textContent = '📦 模组私帖';
-            document.getElementById('backAllBtn').style.display = 'inline-block';
-            document.getElementById('search-bar').style.display = 'none';
-            document.getElementById('postsGrid').innerHTML = `
-                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;">
-                    <div class="post-card-item" onclick="location.href='posts.html?filter=pz-mod'" style="flex-direction:column; text-align:center; padding:30px;">
-                        <div style="font-size:64px; margin-bottom:16px;">🧟</div>
-                        <div class="post-card-title" style="font-size:20px;">僵尸毁灭工程</div>
-                        <div class="post-card-summary" style="margin-top:8px;">模组汉化、分类、使用教程等模组帖子</div>
-                    </div>
-                    <div class="post-card-item" onclick="location.href='posts.html?filter=mc-mod'" style="flex-direction:column; text-align:center; padding:30px;">
-                        <div style="font-size:64px; margin-bottom:16px;">⛏️</div>
-                        <div class="post-card-title" style="font-size:20px;">我的世界</div>
-                        <div class="post-card-summary" style="margin-top:8px;">模组介绍、配置教程等模组帖子</div>
-                    </div>
-                </div>`;
-            document.getElementById('pagination').innerHTML = '';
-        }
-
-        if (categoryFilter) {
-            document.getElementById('pageTitle').textContent = categoryFilter === 'pz-mod' ? '🧟 僵尸毁灭工程 · 模组帖子' : '⛏️ 我的世界 · 模组帖子';
-            document.getElementById('backAllBtn').style.display = 'inline-block';
-        }
-
-        async function loadPosts() {
-            // 模组卡片视图不需要加载帖子
-            if (viewMode === 'modcards') return;
-            try {
-                // 模组帖子：从独立文件加载
-                let url = 'data/posts.json';
-                if (categoryFilter === 'pz-mod') url = 'data/Project%20Zomboid/mod_posts.json';
-                else if (categoryFilter === 'mc-mod') url = 'data/Minecraft/mod_posts.json';
-
-                const res = await fetch(url);
-                if (!res.ok) throw new Error();
-                allPosts = await res.json();
-                // 普通帖子：过滤掉更新日志和特殊条目
-                if (!categoryFilter) {
-                    allPosts = allPosts.filter(p => !p.id || (!p.id.startsWith('changelog-') && p.id !== 'mod-posts'));
-                }
-                allPosts.sort((a,b) => new Date(b.date) - new Date(a.date));
-                applySearch();
-            } catch (err) {
-                document.getElementById('postsGrid').innerHTML = '<div style="text-align:center; padding:40px;">加载失败</div>';
-            }
-        }
-
-        function applySearch() {
-            if (searchQuery.trim()) {
-                const q = searchQuery.toLowerCase();
-                filteredPosts = allPosts.filter(p =>
-                    (p.title && p.title.toLowerCase().includes(q)) ||
-                    (p.summary && p.summary.toLowerCase().includes(q))
-                );
-            } else {
-                filteredPosts = [...allPosts];
-            }
-            currentPage = 1;
-            renderPage();
-            renderPagination();
-        }
-
-        document.getElementById('postSearch').addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            applySearch();
-        });
-
-        function renderPostCard(post) {
-            let summary = post.summary || '';
-            if (summary.length > 200) summary = summary.substring(0,200)+'…';
-            let coverStyle = '';
-            if (post.image) {
-                let imgUrl = post.image.startsWith('http') ? post.image : './' + post.image;
-                coverStyle = `background-image: url('${imgUrl}'); background-size: cover; background-position: center;`;
-            } else {
-                coverStyle = `background-color: var(--pink-light);`;
-            }
-            return `<div class="post-card-item" onclick="location.href='${post.externalUrl || 'post.html?id=' + post.id}'">
-                <div class="post-card-cover" style="${coverStyle}"></div>
-                <div class="post-card-info">
-                    <div class="post-card-title">${escapeHtml(post.title)}</div>
-                    <div class="post-card-meta">📅 ${post.date}${post.updated ? ' · 🔄 ' + post.updated : ''}</div>
-                    <div class="post-card-summary">${summary}</div>
+      </div>
+    </aside>
+    <div class="main">
+      <div class="view">
+        <div class="wrap">
+          <div class="pl-wrap">
+            <header class="vhead">
+              <div class="headtop">
+                <div>
+                  <h1>帖子</h1>
+                  <p class="ledger-eyebrow">POSTS · 记录 · 攻略 · 模组专题</p>
+                  <p class="pl-lead">攻略、记录和模组专题，按时间倒序。</p>
                 </div>
-            </div>`;
-        }
+                <div class="hstats" aria-label="帖子统计">
+                  <div class="hstats-main"><b id="statTotal">—</b><span>篇帖子<br>POSTS</span></div>
+                  <div class="hstats-side"><div><b id="statGuide">—</b><span>攻略</span></div><div><b id="statMod">—</b><span>模组专题</span></div><div><b id="statUpdated">—</b><span>最近更新</span></div></div>
+                </div>
+              </div>
+            </header>
+            <div class="pl-layout">
+              <aside class="pl-side">
+                <div class="pl-side-k"><span>GAMES · 游戏</span><button type="button" class="pl-chev" id="plGameToggle" aria-expanded="true" aria-label="展开或收起游戏列表">▾</button></div>
+                <nav class="pl-tabs" id="plTabs" aria-label="游戏"></nav>
+                <div class="pl-side-note" id="plSideNote"></div>
+              </aside>
+              <div class="pl-main">
+                <div class="pl-toolbar" id="plToolbar">
+                  <div class="pl-types" id="plTypes" role="group" aria-label="类型"></div>
+                  <div class="pl-searchbar">
+                    <input type="text" id="plSearch" class="pl-search" placeholder="搜索帖子 / 模组帖…" autocomplete="off" aria-label="搜索帖子">
+                    <span class="pl-kbd" aria-hidden="true">/</span>
+                  </div>
+                </div>
+                <div id="plView"><div class="pl-empty">加载中…</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-        function renderPage() {
-            const start = (currentPage-1) * PAGE_SIZE;
-            const pagePosts = filteredPosts.slice(start, start + PAGE_SIZE);
-            const grid = document.getElementById('postsGrid');
+<div class="pv-card" id="pvCard" aria-hidden="true">
+  <div class="pv-thumb" id="pvThumb"></div>
+  <div class="pv-body">
+    <div class="pv-top"><span class="pv-chip" id="pvChip"></span><span id="pvDate"></span></div>
+    <div class="pv-title" id="pvTitle"></div>
+    <div class="pv-sum" id="pvSum"></div>
+    <div class="pv-go">阅读全文 →</div>
+  </div>
+</div>
 
-            let html = '';
-            // 首页无筛选时，前面加模组私帖卡片
-            if (currentPage === 1 && !categoryFilter && !searchQuery.trim()) {
-                html += `<div class="post-card-item" onclick="location.href='posts.html?view=modcards'" style="background:linear-gradient(135deg, #fff5f9, #fff);">
-                    <div class="post-card-cover" style="background-color:var(--pink); min-width:180px;"></div>
-                    <div class="post-card-info">
-                        <div class="post-card-title">模组私帖</div>
-                        <div class="post-card-meta">📅 模组合集</div>
-                        <div class="post-card-summary">僵尸毁灭工程 & 我的世界模组相关帖子合集</div>
-                    </div>
-                </div>`;
-            }
+<audio id="audioPlayer" preload="none"></audio>
+<script src="player.js"></script>
+<script>
+        (function () {
+            var SITE = '千白分享';
+            var GAME_DEFS = {
+                pz: { name: '僵尸毁灭工程', icon: '🧟' },
+                forest: { name: '森林之子', icon: '🌲' },
+                whiteday: { name: '恐怖学校 白色情人节', icon: '🌸' },
+                agent17: { name: 'Agent17', icon: '🕵️' },
+                mc: { name: '我的世界', icon: '⛏️' }
+            };
+            var TYPE_DEFS = {
+                guide: { name: '攻略 · 教程', short: '攻略', en: 'GUIDES' },
+                mod:   { name: '模组专题', short: '模组专题', en: 'MOD POSTS' },
+                note:  { name: '记录 · 说明', short: '记录', en: 'NOTES' }
+            };
+            var TYPE_ORDER = ['guide', 'mod', 'note'];
+            var FEATURED_IDS = ['companion-dogs', 'basements'];
+            var DRAFT_IDS = ['mc-mod-1'];
 
-            if (!pagePosts.length && !html) {
-                grid.innerHTML = '<div style="text-align:center; padding:40px;">暂无帖子</div>';
-                return;
-            }
-            html += pagePosts.map(post => renderPostCard(post)).join('');
-            grid.innerHTML = html;
-        }
-
-        function renderPagination() {
-            const totalPages = Math.ceil(filteredPosts.length / PAGE_SIZE);
-            if (totalPages <= 1) {
-                document.getElementById('pagination').innerHTML = '';
-                return;
-            }
-            let html = `<button id="prevPageBtn" ${currentPage===1?'disabled':''}>‹ 上一页</button>`;
-            for (let i=1; i<=totalPages; i++) {
-                html += `<span class="page-number ${i===currentPage?'active':''}" data-page="${i}">${i}</span>`;
-            }
-            html += `<button id="nextPageBtn" ${currentPage===totalPages?'disabled':''}>下一页 ›</button>`;
-            document.getElementById('pagination').innerHTML = html;
-
-            document.querySelectorAll('.page-number').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentPage = parseInt(btn.dataset.page);
-                    renderPage();
-                    renderPagination();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+            function $id(id) { return document.getElementById(id); }
+            function esc(s) {
+                return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
                 });
-            });
-            document.getElementById('prevPageBtn')?.addEventListener('click', () => {
-                if (currentPage > 1) { currentPage--; renderPage(); renderPagination(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-            });
-            document.getElementById('nextPageBtn')?.addEventListener('click', () => {
-                if (currentPage < totalPages) { currentPage++; renderPage(); renderPagination(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-            });
-        }
+            }
+            function byDate(a, b) {
+                return new Date((b.updated || b.date) || 0) - new Date((a.updated || a.date) || 0);
+            }
+            function dateStamp(d) {
+                var m = String(d || '').match(/^\d{4}-(\d{2})-(\d{2})/);
+                return m ? m[1] + '·' + m[2] : 'POST';
+            }
+            function coverImg(src, isTile) {
+                return '<img src="' + esc(src) + '" alt="" loading="lazy"' + (isTile ? ' class="is-tile"' : '') + ' onload="if(!this.classList.contains(\'is-tile\')&&this.naturalWidth<=this.naturalHeight*1.5)this.classList.add(\'is-tile\')">';
+            }
+            function postHref(p) {
+                var u = p.externalUrl || '';
+                if (/^https?:/i.test(u) && u.indexOf('lingsheqianbai.github.io/lingsheqianbai.githubimages.io/') === -1) return { href: u, ext: true };
+                return { href: 'p/' + encodeURIComponent(p.id) + '.html', ext: false };
+            }
+            function gameName(id) { return GAME_DEFS[id] ? GAME_DEFS[id].name : id; }
+            function postLabel(p) {
+                var gname = p._game ? gameName(p._game) : '';
+                var t = TYPE_DEFS[p._type] ? TYPE_DEFS[p._type].short : '';
+                return [gname, t].filter(Boolean).join(' · ') || '帖子';
+            }
+            function stateFromLocation() {
+                var sp = new URLSearchParams(location.search);
+                var g = sp.get('game') || '';
+                var t = sp.get('type') || '';
+                var f = sp.get('filter') || '';
+                if (sp.get('view') === 'modcards') t = 'mod';
+                if (f === 'mod') t = 'mod';
+                else if (f === 'pz-mod') g = 'pz';
+                else if (f === 'mc-mod') g = 'mc';
+                if (!GAME_DEFS[g]) g = 'all';
+                if (!TYPE_DEFS[t]) t = 'all';
+                return { game: g, type: t };
+            }
+            var initState = stateFromLocation();
+            var game = initState.game;
+            var type = initState.type;
+            var q = '';
+            var state = { loading: true, error: false, all: [], games: {}, gameOrder: [], typeCounts: { guide: 0, mod: 0, note: 0 } };
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/[&<>]/g, function(m) {
-                if (m === '&') return '&amp;';
-                if (m === '<') return '&lt;';
-                if (m === '>') return '&gt;';
-                return m;
-            });
-        }
+            function filteredItems() {
+                return state.all.filter(function (p) {
+                    return (game === 'all' || p._game === game) && (type === 'all' || p._type === type);
+                });
+            }
+            function countFor(g, t) {
+                var n = 0;
+                state.all.forEach(function (p) {
+                    if ((g === 'all' || p._game === g) && (t === 'all' || p._type === t)) n++;
+                });
+                return n;
+            }
+            function matchQuery(list, query) {
+                if (!query) return list;
+                var s = query.toLowerCase();
+                return list.filter(function (p) {
+                    return (p.title && p.title.toLowerCase().indexOf(s) > -1) || (p.summary && p.summary.toLowerCase().indexOf(s) > -1);
+                });
+            }
+            function latestDate() {
+                var best = '';
+                state.all.forEach(function (p) { var d = p.updated || p.date || ''; if (d > best) best = d; });
+                return best;
+            }
+            function pickFeatured(items) {
+                for (var i = 0; i < items.length; i++) if (items[i].featured) return items[i];
+                for (var k = 0; k < FEATURED_IDS.length; k++) {
+                    for (var j = 0; j < items.length; j++) if (items[j].id === FEATURED_IDS[k]) return items[j];
+                }
+                var best = null;
+                items.forEach(function (p) {
+                    if (!p.image) return;
+                    if (!best || String(p.content || '').length > String(best.content || '').length) best = p;
+                });
+                return best || items[0];
+            }
+            // stagger-reveal a heading: CJK per char, latin per word (one-shot, respects reduced motion)
+            function splitReveal(el, base) {
+                if (!el) return;
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var text = el.textContent || '';
+                if (!text.trim()) return;
+                el.setAttribute('aria-label', text);
+                var tokens = text.match(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]|[^\s\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+|\s+/g) || [];
+                el.textContent = '';
+                var i = 0;
+                tokens.forEach(function (t) {
+                    if (/^\s+$/.test(t)) { el.appendChild(document.createTextNode(' ')); return; }
+                    var s = document.createElement('span');
+                    s.className = 'rv-ch';
+                    s.setAttribute('aria-hidden', 'true');
+                    s.textContent = t;
+                    s.style.animationDelay = ((base || 0) + i * 0.03).toFixed(3) + 's';
+                    el.appendChild(s);
+                    i++;
+                });
+            }
 
-        loadPosts();
-    </script>
-    <!-- 51.la 网站统计 -->
+            /* ---------------- left rail: games (collapsible + filter + show-all) ---------------- */
+            var RAIL_LIMIT = 6;
+            var rail = { collapsed: false, showAll: false, q: '' };
+            try { rail.collapsed = sessionStorage.getItem('plGameCollapsed') === '1'; } catch (e) {}
+            function saveRail() { try { sessionStorage.setItem('plGameCollapsed', rail.collapsed ? '1' : '0'); } catch (e) {} }
+            function gamesList() { return state.gameOrder.filter(function (id) { return state.games[id] && state.games[id].length; }); }
+            function positionIndicator() {
+                var tabs = $id('plTabs'); if (!tabs) return;
+                var ind = tabs.querySelector('.pl-ind'); if (!ind) return;
+                var act = tabs.querySelector('.pl-tab.is-on');
+                if (!act) { ind.style.opacity = '0'; return; }
+                var wrap = act.closest ? act.closest('.pl-children-wrap') : null;
+                if (wrap && wrap.classList.contains('is-collapsed') && window.innerWidth > 780) { ind.style.opacity = '0'; return; }
+                ind.style.opacity = '1';
+                ind.style.width = act.offsetWidth + 'px';
+                ind.style.height = act.offsetHeight + 'px';
+                ind.style.transform = 'translate(' + act.offsetLeft + 'px,' + act.offsetTop + 'px)';
+                if (!ind.classList.contains('is-live')) {
+                    requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.add('is-live'); }); });
+                }
+            }
+            function gamesHtml() {
+                var ids = gamesList();
+                var many = ids.length > RAIL_LIMIT;
+                var qq = rail.q.trim().toLowerCase();
+                var html = '';
+                if (many) html += '<div class="pl-filter-row"><input type="text" class="pl-filter" placeholder="筛选游戏…" value="' + esc(rail.q) + '" aria-label="筛选游戏"></div>';
+                ids.forEach(function (id, i) {
+                    var name = gameName(id).toLowerCase();
+                    var hide = qq ? name.indexOf(qq) === -1 : (many && !rail.showAll && i >= RAIL_LIMIT - 1);
+                    html += '<a class="pl-tab' + (id === game ? ' is-on' : '') + '" href="posts.html?game=' + encodeURIComponent(id) + '" data-game="' + id + '" data-name="' + esc(name) + '"' + (hide ? ' hidden' : '') + '>' + esc(gameName(id)) + '<b>' + state.games[id].length + '</b></a>';
+                });
+                if (many) {
+                    if (rail.showAll) html += '<button type="button" class="pl-more" data-more="0">收起</button>';
+                    else html += '<button type="button" class="pl-more" data-more="1"' + (qq ? ' hidden' : '') + '>展开全部 ' + ids.length + ' 个游戏</button>';
+                }
+                html += '<div class="pl-nomatch"' + (qq ? '' : ' hidden') + '>没有匹配的游戏</div>';
+                return html;
+            }
+            function renderTabs() {
+                var html = '<span class="pl-ind" aria-hidden="true"></span>';
+                html += '<a class="pl-tab' + (game === 'all' ? ' is-on' : '') + '" href="posts.html" data-game="all">全部帖子<b>' + state.all.length + '</b></a>';
+                html += '<div class="pl-children-wrap' + (rail.collapsed ? ' is-collapsed' : '') + '" id="plGameWrap"><div class="pl-children" id="plGameChildren">' + gamesHtml() + '</div></div>';
+                $id('plTabs').innerHTML = html;
+                var tog = $id('plGameToggle');
+                if (tog) tog.setAttribute('aria-expanded', rail.collapsed ? 'false' : 'true');
+                var latest = latestDate();
+                $id('plSideNote').innerHTML = '最近更新 ' + esc(latest ? latest.slice(5) : '—');
+                requestAnimationFrame(positionIndicator);
+            }
+            function syncTabs() {
+                var tabs = $id('plTabs'); if (!tabs) return;
+                tabs.querySelectorAll('.pl-tab').forEach(function (a) {
+                    var on = a.getAttribute('data-game') === game;
+                    a.classList.toggle('is-on', on);
+                    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+                });
+                positionIndicator();
+            }
+            function toggleGroup() {
+                rail.collapsed = !rail.collapsed;
+                var wrap = $id('plGameWrap'), btn = $id('plGameToggle');
+                if (wrap) wrap.classList.toggle('is-collapsed', rail.collapsed);
+                if (btn) btn.setAttribute('aria-expanded', rail.collapsed ? 'false' : 'true');
+                saveRail();
+                positionIndicator();
+                setTimeout(positionIndicator, 320);
+            }
+            function filterGames() {
+                var box = $id('plGameChildren'); if (!box) return;
+                var qq = rail.q.trim().toLowerCase();
+                var many = gamesList().length > RAIL_LIMIT;
+                var links = box.querySelectorAll('a[data-game]');
+                var any = false;
+                Array.prototype.forEach.call(links, function (a, i) {
+                    var name = a.getAttribute('data-name') || '';
+                    var hide = qq ? name.indexOf(qq) === -1 : (many && !rail.showAll && i >= RAIL_LIMIT - 1);
+                    a.hidden = hide;
+                    if (!hide) any = true;
+                });
+                var more = box.querySelector('.pl-more'); if (more) more.hidden = !!qq;
+                var nm = box.querySelector('.pl-nomatch'); if (nm) nm.hidden = !(qq && !any);
+            }
+
+            /* ---------------- type pills ---------------- */
+            function renderTypes() {
+                var counts = { all: 0, guide: 0, mod: 0, note: 0 };
+                state.all.forEach(function (p) {
+                    if (game !== 'all' && p._game !== game) return;
+                    counts.all++;
+                    if (counts[p._type] !== undefined) counts[p._type]++;
+                });
+                var html = '<button type="button" class="pl-type' + (type === 'all' ? ' is-on' : '') + '" data-type="all" aria-pressed="' + (type === 'all') + '">全部 <b>' + counts.all + '</b></button>';
+                TYPE_ORDER.forEach(function (id) {
+                    var c = counts[id] || 0;
+                    if (c === 0 && type !== id) return;
+                    html += '<button type="button" class="pl-type' + (type === id ? ' is-on' : '') + '" data-type="' + id + '" aria-pressed="' + (type === id) + '">' + esc(TYPE_DEFS[id].name) + ' <b>' + c + '</b></button>';
+                });
+                $id('plTypes').innerHTML = html;
+            }
+            function renderStats() {
+                $id('statTotal').textContent = state.all.length;
+                $id('statGuide').textContent = state.typeCounts.guide || 0;
+                $id('statMod').textContent = state.typeCounts.mod || 0;
+                var latest = latestDate();
+                $id('statUpdated').textContent = latest ? latest.slice(5) : '—';
+            }
+            function syncTitle() {
+                var bits = [];
+                if (game !== 'all') bits.push(gameName(game));
+                if (type !== 'all') bits.push(TYPE_DEFS[type].name);
+                document.title = (bits.length ? bits.join(' · ') : '帖子列表') + ' - ' + SITE;
+            }
+
+            function featureHtml(p) {
+                var h = postHref(p);
+                var catLabel = postLabel(p);
+                var cover = p.image ? '<div class="pf-cover">' + coverImg(p.image, false) + '</div>' : '';
+                var meta = '<span class="pi-chip">' + esc(catLabel) + '</span><span>' + esc(p.date || '') + '</span>' + (p.updated && p.updated !== p.date ? '<span>· 更新 ' + esc(p.updated) + '</span>' : '');
+                return '<a class="pf' + (p.image ? '' : ' pf-noimg') + '" href="' + esc(h.href) + '"' + (h.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+                    '<div class="pf-main">' +
+                        '<div class="pf-kicker"><span class="section-index">FEATURED</span><span class="pf-kick-t">编辑精选</span></div>' +
+                        '<h2 class="pf-title">' + esc(p.title) + '</h2>' +
+                        '<p class="pf-sum">' + esc(p.summary || '') + '</p>' +
+                        '<div class="pf-meta">' + meta + '</div>' +
+                        '<span class="pf-go">阅读全文 <i>→</i></span>' +
+                    '</div>' + cover + '</a>';
+            }
+            function rowHtml(p) {
+                var h = postHref(p);
+                var catLabel = postLabel(p);
+                var d = String(p.date || '');
+                var dm = d.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                var dateCol = '<span class="pi-date"><b>' + esc(dm ? dm[2] + '·' + dm[3] : (d || '—')) + '</b><i>' + esc(dm ? dm[1] : '') + '</i></span>';
+                var thumb = p.image
+                    ? '<span class="pi-thumb">' + coverImg(p.image, false) + '</span>'
+                    : '<span class="pi-thumb pi-thumb-none" aria-hidden="true"></span>';
+                var upd = p.updated && p.updated !== p.date ? '<span>· 更新 ' + esc(p.updated) + '</span>' : '';
+                return '<li><a class="pi-row" href="' + esc(h.href) + '"' + (h.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+                    dateCol +
+                    '<span class="pi-main">' +
+                        '<span class="pi-top"><span class="pi-chip">' + esc(catLabel) + '</span>' + upd + '</span>' +
+                        '<span class="pi-title">' + esc(p.title) + '</span>' +
+                        '<span class="pi-sum">' + esc(p.summary || '') + '</span>' +
+                    '</span>' + thumb +
+                    '<span class="pi-arrow" aria-hidden="true">→</span></a></li>';
+            }
+            function rowsHtml(list) {
+                var order = [], map = {};
+                list.forEach(function (p) {
+                    var m = String(p.date || '').match(/^(\d{4})-(\d{2})/);
+                    var k = m ? m[1] + '-' + m[2] : '----';
+                    if (!map[k]) { map[k] = []; order.push(k); }
+                    map[k].push(p);
+                });
+                return order.map(function (k) {
+                    var label = k === '----' ? '未标日期' : k.replace('-', ' · ');
+                    return '<div class="pi-month"><span>' + esc(label) + '</span><i>' + map[k].length + ' 篇</i></div><ol class="pi-list">' + map[k].map(rowHtml).join('') + '</ol>';
+                }).join('');
+            }
+            function headHtml(en, title, note) {
+                return '<div class="pi-head"><div><span class="section-index">' + en + '</span><h3>' + title + '</h3></div><span class="pl-note">' + note + '</span></div>';
+            }
+
+            function renderView() {
+                var view = $id('plView');
+                if (state.loading) { view.innerHTML = '<div class="pl-empty">加载中…</div>'; return; }
+                if (state.error) { view.innerHTML = '<div class="pl-empty">加载失败，请稍后再试</div>'; return; }
+                var items = filteredItems();
+                var html = '';
+                if (q) {
+                    var hits = matchQuery(items, q);
+                    html += headHtml('SEARCH', '搜索结果', '搜索「' + esc(q) + '」· ' + hits.length + ' 条');
+                    if (hits.length) html += rowsHtml(hits);
+                    else html += '<div class="pl-empty">没有找到相关帖子</div>';
+                    view.innerHTML = html;
+                    return;
+                }
+                if (!items.length) {
+                    view.innerHTML = '<div class="pl-empty">这个栏目还没有帖子 · <a href="posts.html" data-reset="1">去看全部帖子 →</a></div>';
+                    return;
+                }
+                var feat = pickFeatured(items);
+                var rest = items.filter(function (p) { return p !== feat; });
+                html += featureHtml(feat);
+                if (rest.length) {
+                    html += headHtml('ARCHIVE', '往期帖子', '余下 ' + rest.length + ' 篇 · 按日期倒序');
+                    html += rowsHtml(rest);
+                }
+                view.innerHTML = html;
+            }
+
+            var revealObs = null;
+            function setupReveal() {
+                if (revealObs) { revealObs.disconnect(); revealObs = null; }
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                if (!('IntersectionObserver' in window)) return;
+                var els = $id('plView').querySelectorAll('.pi-month, .pi-row, .pi-head');
+                if (!els.length) return;
+                var listIdx = 0;
+                Array.prototype.forEach.call(els, function (el) {
+                    el.classList.add('pl-reveal');
+                    var d = (el.classList.contains('pi-row') ? (listIdx++ % 8) : 0) * 45;
+                    el.style.setProperty('--d', d);
+                });
+                revealObs = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { en.target.classList.add('is-in'); revealObs.unobserve(en.target); }
+                    });
+                }, { root: document.querySelector('.view'), rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+                Array.prototype.forEach.call(els, function (el) { revealObs.observe(el); });
+            }
+            function animateStats() {
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                ['statTotal', 'statGuide', 'statMod'].forEach(function (id, n) {
+                    var el = $id(id); if (!el) return;
+                    var target = parseInt(el.textContent, 10); if (!(target > 0)) return;
+                    var start = null, dur = 650;
+                    el.textContent = '0';
+                    function step(ts) {
+                        if (start === null) start = ts;
+                        var p = Math.min(1, (ts - start) / dur);
+                        var e = 1 - Math.pow(1 - p, 3);
+                        el.textContent = String(Math.round(target * e));
+                        if (p < 1) requestAnimationFrame(step); else el.textContent = String(target);
+                    }
+                    setTimeout(function () { requestAnimationFrame(step); }, 120 + n * 90);
+                });
+            }
+            function initPreview() {
+                var card = $id('pvCard');
+                if (!card) return;
+                var thumb = $id('pvThumb'), chip = $id('pvChip'), date = $id('pvDate'), title = $id('pvTitle'), sum = $id('pvSum');
+                var view = $id('plView');
+                var active = null, raf = 0, px = 0, py = 0;
+                function canHover() {
+                    return window.innerWidth > 900 && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                }
+                function place() {
+                    raf = 0;
+                    var w = card.offsetWidth || 300, h = card.offsetHeight || 120;
+                    var x = px + 22, y = py + 18;
+                    if (x + w > window.innerWidth - 12) x = px - w - 18;
+                    if (y + h > window.innerHeight - 12) y = window.innerHeight - h - 12;
+                    if (y < 12) y = 12;
+                    card.style.left = Math.max(12, x) + 'px';
+                    card.style.top = y + 'px';
+                }
+                function hide() { active = null; card.classList.remove('is-on'); }
+                function show(row) {
+                    if (!canHover()) return;
+                    active = row;
+                    var t = row.querySelector('.pi-title'), s = row.querySelector('.pi-sum'), c = row.querySelector('.pi-chip');
+                    var db = row.querySelector('.pi-date b'), di = row.querySelector('.pi-date i');
+                    var im = row.querySelector('.pi-thumb img');
+                    thumb.innerHTML = '';
+                    thumb.className = 'pv-thumb';
+                    if (im) {
+                        var i2 = document.createElement('img');
+                        i2.src = im.getAttribute('src');
+                        if (im.classList.contains('is-tile')) i2.className = 'is-tile';
+                        thumb.appendChild(i2);
+                    } else {
+                        thumb.classList.add('pv-thumb-date');
+                        thumb.textContent = db ? db.textContent : 'POST';
+                    }
+                    chip.textContent = c ? c.textContent : '';
+                    chip.style.display = c ? '' : 'none';
+                    date.textContent = di ? di.textContent : '';
+                    title.textContent = t ? t.textContent : '';
+                    sum.textContent = s ? s.textContent : '';
+                    card.classList.add('is-on');
+                    place();
+                }
+                view.addEventListener('mouseover', function (e) {
+                    var row = e.target.closest ? e.target.closest('.pi-row') : null;
+                    if (!row) { if (active) hide(); return; }
+                    if (row !== active) show(row);
+                });
+                view.addEventListener('mousemove', function (e) {
+                    if (!active) return;
+                    px = e.clientX; py = e.clientY;
+                    if (!raf) raf = requestAnimationFrame(place);
+                });
+                view.addEventListener('mouseout', function (e) {
+                    if (!active) return;
+                    var row = e.target.closest ? e.target.closest('.pi-row') : null;
+                    if (row === active && (!e.relatedTarget || !row.contains(e.relatedTarget))) hide();
+                });
+                view.addEventListener('mouseleave', hide);
+                window.addEventListener('scroll', hide, true);
+            }
+            function initSpotlight() {
+                var view = $id('plView');
+                view.addEventListener('mousemove', function (e) {
+                    var pf = e.target.closest ? e.target.closest('.pf') : null;
+                    if (!pf) return;
+                    var r = pf.getBoundingClientRect();
+                    pf.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+                    pf.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+                    var go = pf.querySelector('.pf-go');
+                    if (go) {
+                        var gr = go.getBoundingClientRect();
+                        var dx = e.clientX - (gr.left + gr.width / 2);
+                        var dy = e.clientY - (gr.top + gr.height / 2);
+                        go.style.transform = 'translate(' + Math.max(-5, Math.min(5, dx * 0.12)).toFixed(1) + 'px,' + Math.max(-4, Math.min(4, dy * 0.12)).toFixed(1) + 'px)';
+                    }
+                });
+                view.addEventListener('mouseout', function (e) {
+                    var pf = e.target.closest ? e.target.closest('.pf') : null;
+                    if (pf && (!e.relatedTarget || !pf.contains(e.relatedTarget))) {
+                        var go = pf.querySelector('.pf-go');
+                        if (go) go.style.transform = '';
+                    }
+                });
+            }
+            function initKbd() {
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+                    var t = e.target;
+                    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+                    e.preventDefault();
+                    var s = $id('plSearch');
+                    if (s) s.focus();
+                });
+            }
+
+            function go(anim) {
+                renderView();
+                var v = $id('plView');
+                var ft = v.querySelector('.pf-title');
+                if (ft) splitReveal(ft, 0.06);
+                if (anim) {
+                    v.classList.remove('pl-anim');
+                    void v.offsetWidth;
+                    v.classList.add('pl-anim');
+                }
+                setupReveal();
+            }
+            function buildUrl() {
+                var parts = [];
+                if (game !== 'all') parts.push('game=' + encodeURIComponent(game));
+                if (type !== 'all') parts.push('type=' + encodeURIComponent(type));
+                return 'posts.html' + (parts.length ? '?' + parts.join('&') : '');
+            }
+            function applyState(push) {
+                if (push) {
+                    try { history.pushState({ game: game, type: type }, '', buildUrl()); }
+                    catch (err) { location.href = buildUrl(); return; }
+                }
+                syncTitle();
+                syncTabs();
+                renderTypes();
+                go(true);
+                var v = document.querySelector('.view');
+                if (v) v.scrollTop = 0;
+            }
+            function selectGame(next, push) {
+                if (next !== 'all' && !GAME_DEFS[next]) next = 'all';
+                game = next;
+                if (type !== 'all' && countFor(game, type) === 0) type = 'all';
+                applyState(push);
+            }
+            function selectType(next, push) {
+                if (next !== 'all' && !TYPE_DEFS[next]) next = 'all';
+                type = next;
+                applyState(push);
+            }
+
+            $id('plTabs').addEventListener('click', function (e) {
+                var more = e.target.closest('button.pl-more');
+                if (more) {
+                    e.preventDefault();
+                    rail.showAll = more.getAttribute('data-more') === '1';
+                    var box = $id('plGameChildren');
+                    if (box) box.innerHTML = gamesHtml();
+                    requestAnimationFrame(positionIndicator);
+                    return;
+                }
+                var a = e.target.closest('a[data-game]');
+                if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                selectGame(a.getAttribute('data-game'), true);
+            });
+            $id('plTabs').addEventListener('input', function (e) {
+                if (!e.target.classList || !e.target.classList.contains('pl-filter')) return;
+                rail.q = e.target.value;
+                filterGames();
+            });
+            var gameToggle = $id('plGameToggle');
+            if (gameToggle) gameToggle.addEventListener('click', function (e) { e.preventDefault(); toggleGroup(); });
+            $id('plTypes').addEventListener('click', function (e) {
+                var b = e.target.closest('button[data-type]');
+                if (!b) return;
+                selectType(b.getAttribute('data-type'), true);
+            });
+            $id('plView').addEventListener('click', function (e) {
+                var reset = e.target.closest('a[data-reset]');
+                if (reset) {
+                    e.preventDefault();
+                    game = 'all'; type = 'all';
+                    applyState(true);
+                    return;
+                }
+                var a = e.target.closest('a[data-game]');
+                if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                selectGame(a.getAttribute('data-game'), true);
+            });
+            window.addEventListener('popstate', function () {
+                var st = stateFromLocation();
+                game = st.game; type = st.type;
+                syncTitle();
+                syncTabs();
+                renderTypes();
+                go(true);
+            });
+            $id('plSearch').addEventListener('input', function (e) {
+                q = e.target.value.trim();
+                go(false);
+            });
+
+            async function getJson(url) {
+                try {
+                    var r = await fetch(url);
+                    if (!r.ok) return null;
+                    return await r.json();
+                } catch (e) { return null; }
+            }
+
+            (async function init() {
+                splitReveal(document.querySelector('.vhead h1'), 0);
+                window.addEventListener('resize', positionIndicator);
+                initPreview();
+                initSpotlight();
+                initKbd();
+                var res = await Promise.all([
+                    getJson('data/posts.json'),
+                    getJson('data/Project%20Zomboid/mod_posts.json'),
+                    getJson('data/Minecraft/mod_posts.json')
+                ]);
+                state.loading = false;
+                if (!res[0] && !res[1] && !res[2]) { state.error = true; renderStats(); renderTabs(); renderTypes(); go(false); return; }
+                var posts = Array.isArray(res[0]) ? res[0] : [];
+                var normal = posts.filter(function (p) {
+                    return p && p.id && String(p.id).indexOf('changelog-') !== 0 && p.id !== 'mod-posts' && !p.draft && DRAFT_IDS.indexOf(p.id) === -1;
+                }).map(function (p) {
+                    p._game = p.game || '';
+                    p._type = (p.type === 'guide' || p.type === 'mod' || p.type === 'note') ? p.type : 'note';
+                    return p;
+                });
+                function decorate(arr, defGame, defType) {
+                    return (Array.isArray(arr) ? arr : []).filter(function (p) {
+                        return p && p.id && !p.draft && DRAFT_IDS.indexOf(p.id) === -1;
+                    }).map(function (p) {
+                        p._game = p.game || defGame;
+                        p._type = (p.type === 'guide' || p.type === 'mod' || p.type === 'note') ? p.type : defType;
+                        return p;
+                    });
+                }
+                var pz = decorate(res[1], 'pz', 'mod');
+                var mc = decorate(res[2], 'mc', 'mod');
+                state.all = normal.concat(pz, mc).sort(byDate);
+                state.games = {};
+                state.gameOrder = [];
+                var orderKeys = Object.keys(GAME_DEFS);
+                state.all.forEach(function (p) { if (p._game && orderKeys.indexOf(p._game) === -1) orderKeys.push(p._game); });
+                orderKeys.forEach(function (id) {
+                    var arr = state.all.filter(function (p) { return p._game === id; });
+                    if (arr.length) { state.games[id] = arr; state.gameOrder.push(id); }
+                });
+                state.typeCounts = { guide: 0, mod: 0, note: 0 };
+                state.all.forEach(function (p) { if (state.typeCounts[p._type] !== undefined) state.typeCounts[p._type]++; });
+                if (game !== 'all' && rail.collapsed) { rail.collapsed = false; saveRail(); }
+                syncTitle();
+                renderStats();
+                animateStats();
+                renderTabs();
+                renderTypes();
+                go(true);
+            })();
+        })();
+</script>
+<!-- 51.la 网站统计 -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>if(window.LA&&LA.init){LA.init({id:"3PEh97IIsQ2zJUR2",ck:"3PEh97IIsQ2zJUR2"})}</script></body>
 </html>

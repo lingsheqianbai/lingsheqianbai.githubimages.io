@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/sitemap.xml
+
+# root-domain robots is served by lingsheqianbai.github.io (LSQB repo); this copy is for completeness.

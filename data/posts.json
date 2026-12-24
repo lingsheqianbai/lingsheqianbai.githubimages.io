@@ -6,7 +6,9 @@
     "summary": "森林之子模组安装步骤说明，以及更新后步骤对不上、模组管理器卡住、Log 关不掉、学习版能否安装等常见问题的处理方式。",
     "content": "<h2>安装前说明</h2>\n<p>本站的模组安装步骤会随游戏与模组管理器版本变化。如果你照着做发现步骤对不上，先看下面的常见问题。</p>\n<h2>常见问题</h2>\n<h3>Q1：网站更新了怎么办？步骤不对 / 东西下载不对！</h3>\n<p>去主页「个人博客 → 项目 → 森林之子 → 资源下载」，视频跳到 <strong>2:00</strong> 开始跟随即可。</p>\n<p>评论区不一定会回复，如果还是不会安装，本人不一定会抽空去教。写这篇时我本人是<strong>删掉游戏重新下载（纯净版）重新安装</strong>，结果是成功的。</p>\n<h3>Q2：模组管理器点了安装但不动怎么办？</h3>\n<p>先看模组管理器提示的是什么（可以先用翻译工具）。如果是提示下载之类的内容，且卡住超过一分钟，请挂加速器（例如 Steam++ 加速 GitHub）。</p>\n<h3>Q3：右上角那个 Log 关不掉，点了小横条没反应？</h3>\n<p>那是处于开发者模式。点第三页 <strong>Mod Creation</strong> 下面的「卸载」即可。</p>\n<h3>Q4：学习版可以加模组吗？</h3>\n<p>可以。点模组管理器里的位置绑定，在第一页就能看到。</p>\n<h2>提示</h2>\n<p>安装环境（系统版本、游戏版本、管理器版本）不一样，结果可能不同。以上内容基于我自己的环境，后续有新问题会更新到帖子页。</p>",
     "image": "",
-    "externalUrl": ""
+    "externalUrl": "",
+    "game": "forest",
+    "type": "guide"
   },
   {
     "id": "whiteday-flowers",
@@ -15,7 +17,9 @@
     "summary": "瞑目（死亡）+ 白菊花和风信子 + 爬山虎 + 夜来香和蜀葵 + 蒲公英和乌木 + 茉莉花和雏菊 全收集攻略。",
     "content": "<h2>瞑目（死亡）</h2><p>在每个难度被打死就行。</p>\n<h2>白菊花和风信子</h2><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/白菊花和风信子1.png\" alt=\"白菊花和风信子1\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/白菊花和风信子2.png\" alt=\"白菊花和风信子2\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/白菊花和风信子3.png\" alt=\"白菊花和风信子3\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/白菊花和风信子4.png\" alt=\"白菊花和风信子4\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\">\n<h2>爬山虎</h2><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/爬山虎1.png\" alt=\"爬山虎1\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/爬山虎2.png\" alt=\"爬山虎2\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/爬山虎3.png\" alt=\"爬山虎3\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/爬山虎4.png\" alt=\"爬山虎4\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\">\n<h2>夜来香和蜀葵</h2><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/夜来香和蜀葵1.png\" alt=\"夜来香和蜀葵1\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/夜来香和蜀葵2.png\" alt=\"夜来香和蜀葵2\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/夜来香和蜀葵3.png\" alt=\"夜来香和蜀葵3\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\">\n<h2>蒲公英和乌木</h2><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/蒲公英和乌木1.png\" alt=\"蒲公英和乌木1\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/蒲公英和乌木2.png\" alt=\"蒲公英和乌木2\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/蒲公英和乌木3.png\" alt=\"蒲公英和乌木3\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/蒲公英和乌木4.png\" alt=\"蒲公英和乌木4\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\">\n<h2>茉莉花和雏菊</h2><img src=\"images/White%20Day%20A%20Labyrinth%20Named%20School/茉莉花和雏菊1.png\" alt=\"茉莉花和雏菊1\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\">",
     "image": "images/White%20Day%20A%20Labyrinth%20Named%20School/fm.png",
-    "externalUrl": ""
+    "externalUrl": "",
+    "game": "whiteday",
+    "type": "guide"
   },
   {
     "id": "mod-posts",
@@ -50,7 +54,9 @@
     "summary": "关于模组私帖中常见问题AB角色的说明，以及帖子更新与反馈规则。",
     "content": "<h2>常见问题中的 AB 角色</h2><p><strong>A</strong>：提问的人（有疑问的用户）</p><p><strong>B</strong>：回答的人（解答问题的用户或作者）</p><p>除 A 和 B 之外的其他人可以：提供新的资料、补充说明、反馈问题、建议修改等。</p><h2>帖子更新</h2><p>每个帖子都有<strong>发布日期</strong>和<strong>最后更新时间</strong>。当模组更新或出现新问题时，帖子会及时更新内容。更新时间显示在帖子卡片上，方便你判断信息是否新鲜。</p><h2>反馈方式</h2><ul><li>通过左侧联系方式（B站/抖音/快手）私信反馈</li><li>在对应帖子的常见问题区提出新问题</li><li>提供新的资料或截图，帮助完善帖子内容</li></ul><h2>帖子结构</h2><ul><li><strong>模组信息</strong>：名称、ID、分类等</li><li><strong>功能介绍</strong>：模组能做什么</li><li><strong>兼容性</strong>：支持的游戏版本</li><li><strong>常见问题</strong>：A（提问）B（回答）格式</li></ul>",
     "image": "",
-    "externalUrl": ""
+    "externalUrl": "",
+    "game": "",
+    "type": "note"
   },
   {
     "id": "Agent17",
@@ -59,6 +65,8 @@
     "summary": "Agent17的游戏攻略。",
     "content": "<p>Agent17 注:此攻略只进行流程分享，不给予安装包等链接不适宜的地方进行打码</p><h2>关于手机的任务</h2><p>1.损坏的手机 给Agent17打电话 <img src=\"images/Agent17/Mobile%20phone%20Agent17.png\" alt=\"损坏的手机\"></p>",
     "image": "images/Agent17/Agent17%20cover.jpg",
-    "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=Agent17"
+    "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=Agent17",
+    "game": "agent17",
+    "type": "guide"
   }
 ]
