@@ -8,7 +8,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>Agent17(特工17)攻略 - 千白分享</title>
+    <title>Agent17(特工17)攻略 - 千白的小站</title>
 <style>
         /* ===== Cream-minimal homepage (app shell + sheets, from the stats prototype) ===== */
         :root {
@@ -926,14 +926,15 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{margin-left:auto;flex:0 0 auto;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:1px 9px;pointer-events:none;font-family:inherit;letter-spacing:.02em}#siteVersion.fixed{position:fixed;right:10px;bottom:8px;z-index:60;margin-left:0}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
       d.id = 'siteVersion';
       d.textContent = 'v' + v.version;
       d.title = '主站 ' + v.commitsMain + ' 次 + 子站 ' + v.commitsSub + ' 次 = ' + (v.commitsMain + v.commitsSub) + ' 次提交';
-      document.body.appendChild(d);
+      var tb = document.querySelector('.titlebar');
+      if (tb) tb.appendChild(d); else { d.className = 'fixed'; document.body.appendChild(d); }
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
@@ -942,7 +943,7 @@
     <meta name="description" content="Agent17的游戏攻略。">
     <link rel="canonical" href="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/Agent17.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Agent17(特工17)攻略 - 千白分享">
+    <meta property="og:title" content="Agent17(特工17)攻略 - 千白的小站">
     <meta property="og:description" content="Agent17的游戏攻略。">
     <meta property="og:url" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/Agent17.html">
     <meta property="og:image" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/images/Agent17/Agent17%20cover.jpg">
@@ -951,7 +952,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白分享 · 帖子</span></div>
+  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白的小站 · 帖子 · Agent17(特工17)攻略</span></div>
   <div class="shell">
     <aside class="ribbon" aria-label="站点导航">
       <a class="rbtn" href="https://lingsheqianbai.github.io/index.html" aria-label="主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">主页</span></a>
@@ -1033,7 +1034,7 @@
 <script>window.__POST__ = {"post": {"id": "Agent17", "title": "Agent17(特工17)攻略", "date": "2026-03-28", "summary": "Agent17的游戏攻略。", "content": "<p>Agent17 注:此攻略只进行流程分享，不给予安装包等链接不适宜的地方进行打码<\/p><h2>关于手机的任务<\/h2><p>1.损坏的手机 给Agent17打电话 <img src=\"images/Agent17/Mobile%20phone%20Agent17.png\" alt=\"损坏的手机\"><\/p>", "image": "images/Agent17/Agent17%20cover.jpg", "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=Agent17", "game": "agent17", "type": "guide"}, "source": "post", "siblings": [{"id": "sotf-mod-install", "title": "森林之子 模组安装教程（含常见问题）"}, {"id": "whiteday-flowers", "title": "恐怖学校白色情人节结局收集"}, {"id": "mod-faq-guide", "title": "模组私帖 · 常见问题说明"}, {"id": "Agent17", "title": "Agent17(特工17)攻略"}, {"id": "debugmenu-source", "title": "调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明"}, {"id": "debugmenu-guide", "title": "调试菜单社区版 - 覆盖版指南"}, {"id": "basements", "title": "Basements - 地下室"}, {"id": "companion-dogs", "title": "Companion Dogs - 同伴犬"}, {"id": "fruit-tree-chop", "title": "Fruit Tree Chop - 砍树掉落果实"}, {"id": "pat-npc", "title": "Pat's NPC - Project Remnants"}], "sibPos": 3};</script>
 <script>
         (function () {
-            var SITE = '千白分享';
+            var SITE = '千白的小站';
             var params = new URLSearchParams(location.search);
             var postId = params.get('id');
             var GAME_NAMES = { pz: '僵尸毁灭工程', forest: '森林之子', whiteday: '恐怖学校 白色情人节', agent17: 'Agent17', mc: '我的世界' };

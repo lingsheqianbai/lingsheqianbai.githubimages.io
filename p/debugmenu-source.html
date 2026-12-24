@@ -8,7 +8,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明 - 千白分享</title>
+    <title>调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明 - 千白的小站</title>
 <style>
         /* ===== Cream-minimal homepage (app shell + sheets, from the stats prototype) ===== */
         :root {
@@ -926,14 +926,15 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{margin-left:auto;flex:0 0 auto;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:1px 9px;pointer-events:none;font-family:inherit;letter-spacing:.02em}#siteVersion.fixed{position:fixed;right:10px;bottom:8px;z-index:60;margin-left:0}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
       d.id = 'siteVersion';
       d.textContent = 'v' + v.version;
       d.title = '主站 ' + v.commitsMain + ' 次 + 子站 ' + v.commitsSub + ' 次 = ' + (v.commitsMain + v.commitsSub) + ' 次提交';
-      document.body.appendChild(d);
+      var tb = document.querySelector('.titlebar');
+      if (tb) tb.appendChild(d); else { d.className = 'fixed'; document.body.appendChild(d); }
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
@@ -942,7 +943,7 @@
     <meta name="description" content="什么是“源”、官方源与模拟源的区别、为什么模拟源不能完全复原，以及 -debug 启动参数和 jar 替换文件的作用。">
     <link rel="canonical" href="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/debugmenu-source.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明 - 千白分享">
+    <meta property="og:title" content="调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明 - 千白的小站">
     <meta property="og:description" content="什么是“源”、官方源与模拟源的区别、为什么模拟源不能完全复原，以及 -debug 启动参数和 jar 替换文件的作用。">
     <meta property="og:url" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/debugmenu-source.html">
     <meta property="og:image" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/images/Project%20Zomboid/3735377688/icon.png">
@@ -951,7 +952,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白分享 · 帖子</span></div>
+  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白的小站 · 帖子 · 调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明</span></div>
   <div class="shell">
     <aside class="ribbon" aria-label="站点导航">
       <a class="rbtn" href="https://lingsheqianbai.github.io/index.html" aria-label="主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">主页</span></a>
@@ -1051,7 +1052,7 @@
 <script>window.__POST__ = {"post": {"id": "debugmenu-source", "title": "调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明", "date": "2026-12-24", "summary": "什么是“源”、官方源与模拟源的区别、为什么模拟源不能完全复原，以及 -debug 启动参数和 jar 替换文件的作用。", "image": "images/Project%20Zomboid/3735377688/icon.png", "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=debugmenu-source", "content": "<h2>一、什么是“源”？<\/h2>\n<p>在最新的游戏更新中，我添加了提示信息，用来告诉您当前是否已经启用了“源”。<\/p>\n<h2>二、官方源与模拟源有什么区别？<\/h2>\n<p><strong>官方源：<\/strong>在《僵尸毁灭工程》42.15版本更新之前，作弊模式可以正常启用。我们可以直接获取并使用官方的功能，无需经过任何许可。<\/p>\n<p><strong>42.15更新后：<\/strong>官方封锁了作弊模式，现在必须经过官方的“同意”才能使用相关功能，否则即使拿到了也无法使用，就像被上了锁一样。<\/p>\n<h2>三、为什么要做“模拟源”？为什么它不能完全复原？<\/h2>\n<p>为了解决封锁问题，同时也为了照顾那些担心代码有入侵行为的玩家，我制作了“模拟源”。<\/p>\n<p>但模拟源的效果不是百分百复原，原因是官方校验层会检测异常。举个例子：当我尝试通过模拟层让角色获得“无敌”状态时，官方检测到后就会立刻把我“打退回去”，所以我最终只能改为让角色每秒恢复100%的生命值，而无法实现真正的无敌。<\/p>\n<h2>四、关于启动参数 -debug<\/h2>\n<p>如果想正确使用官方源，需要在游戏启动项中填写 <code>-debug<\/code>。<\/p>\n<p>但是，填写 <code>-debug<\/code> 虽然能让它正常工作，却也带来一些对普通玩家不太友好的体验：<\/p>\n<ul>\n<li>当你按下快捷键（比如加速键 F5 等）时，会弹出调试物品窗口，非常烦人；<\/li>\n<li>游戏过程中还会弹出报错弹窗，并不是所有玩家都知道如何关闭这些弹窗。<\/li>\n<\/ul>\n<h2>五、感谢耄耋大佬的 jar 替换文件<\/h2>\n<p>这里要特别感谢 耄耋 大佬提供的 jar 替换文件。<\/p>\n<p>这个文件的作用是什么呢？可以这样理解：覆盖掉原来的 <code>projectzomboid.jar<\/code> 文件后，相当于重新给游戏角色添加了权限，让你能够启用一些被封锁的功能。<\/p>\n<p>不过，这个替换的效果仅限于“模式切换”（比如作弊模式的开关），对于其他功能（例如地下室列表等）仍然无效。<\/p>", "game": "pz", "type": "mod"}, "source": "pz", "siblings": [{"id": "sotf-mod-install", "title": "森林之子 模组安装教程（含常见问题）"}, {"id": "whiteday-flowers", "title": "恐怖学校白色情人节结局收集"}, {"id": "mod-faq-guide", "title": "模组私帖 · 常见问题说明"}, {"id": "Agent17", "title": "Agent17(特工17)攻略"}, {"id": "debugmenu-source", "title": "调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明"}, {"id": "debugmenu-guide", "title": "调试菜单社区版 - 覆盖版指南"}, {"id": "basements", "title": "Basements - 地下室"}, {"id": "companion-dogs", "title": "Companion Dogs - 同伴犬"}, {"id": "fruit-tree-chop", "title": "Fruit Tree Chop - 砍树掉落果实"}, {"id": "pat-npc", "title": "Pat's NPC - Project Remnants"}], "sibPos": 4};</script>
 <script>
         (function () {
-            var SITE = '千白分享';
+            var SITE = '千白的小站';
             var params = new URLSearchParams(location.search);
             var postId = params.get('id');
             var GAME_NAMES = { pz: '僵尸毁灭工程', forest: '森林之子', whiteday: '恐怖学校 白色情人节', agent17: 'Agent17', mc: '我的世界' };

@@ -8,7 +8,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>Fruit Tree Chop - 砍树掉落果实 - 千白分享</title>
+    <title>Fruit Tree Chop - 砍树掉落果实 - 千白的小站</title>
 <style>
         /* ===== Cream-minimal homepage (app shell + sheets, from the stats prototype) ===== */
         :root {
@@ -926,14 +926,15 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{margin-left:auto;flex:0 0 auto;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:1px 9px;pointer-events:none;font-family:inherit;letter-spacing:.02em}#siteVersion.fixed{position:fixed;right:10px;bottom:8px;z-index:60;margin-left:0}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
       d.id = 'siteVersion';
       d.textContent = 'v' + v.version;
       d.title = '主站 ' + v.commitsMain + ' 次 + 子站 ' + v.commitsSub + ' 次 = ' + (v.commitsMain + v.commitsSub) + ' 次提交';
-      document.body.appendChild(d);
+      var tb = document.querySelector('.titlebar');
+      if (tb) tb.appendChild(d); else { d.className = 'fixed'; document.body.appendChild(d); }
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
@@ -942,7 +943,7 @@
     <meta name="description" content="砍树掉落季节性水果、昆虫、鸟蛋，小几率发现野生蜂巢和巢穴。受季节、树种、技能影响。">
     <link rel="canonical" href="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/fruit-tree-chop.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Fruit Tree Chop - 砍树掉落果实 - 千白分享">
+    <meta property="og:title" content="Fruit Tree Chop - 砍树掉落果实 - 千白的小站">
     <meta property="og:description" content="砍树掉落季节性水果、昆虫、鸟蛋，小几率发现野生蜂巢和巢穴。受季节、树种、技能影响。">
     <meta property="og:url" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/fruit-tree-chop.html">
     <meta property="og:image" content="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/images/Project%20Zomboid/3542759372/Fruit%20Tree%20Chop%20icon.jpg">
@@ -951,7 +952,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白分享 · 帖子</span></div>
+  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白的小站 · 帖子 · Fruit Tree Chop - 砍树掉落果实</span></div>
   <div class="shell">
     <aside class="ribbon" aria-label="站点导航">
       <a class="rbtn" href="https://lingsheqianbai.github.io/index.html" aria-label="主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">主页</span></a>
@@ -1033,7 +1034,7 @@
 <script>window.__POST__ = {"post": {"id": "fruit-tree-chop", "title": "Fruit Tree Chop - 砍树掉落果实", "date": "2026-06-13", "summary": "砍树掉落季节性水果、昆虫、鸟蛋，小几率发现野生蜂巢和巢穴。受季节、树种、技能影响。", "content": "<p>砍树掉落果实（Fruit Tree Chop）让砍树变得更加动态和有趣。每砍倒一棵树，会根据季节、树种、树木大小以及玩家特质掉落各种物品。<\/p><img src=\"images/Project%20Zomboid/3542759372/Fruit%20Tree%20Chop%200.png\" alt=\"Fruit Tree Chop 0\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><h2>掉落机制<\/h2><img src=\"images/Project%20Zomboid/3542759372/Fruit%20Tree%20Chop%201.png\" alt=\"Fruit Tree Chop 1\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/Project%20Zomboid/3542759372/Fruit%20Tree%20Chop%202.png\" alt=\"Fruit Tree Chop 2\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><img src=\"images/Project%20Zomboid/3542759372/Fruit%20Tree%20Chop%203.png\" alt=\"Fruit Tree Chop 3\" style=\"max-width:100%;border-radius:8px;margin:8px 0;\"><ul><li><strong>季节性水果<\/strong>：每棵树 0-3 个，取决于季节、树种、大小和植物搜寻等级<\/li><li><strong>季节性昆虫<\/strong><\/li><li><strong>小几率掉落野生鸟蛋<\/strong><\/li><li><strong>罕见自然事件<\/strong>：野生巢穴（细枝、羽毛、鸟蛋）、野生蜂巢（蜜蜂、大黄蜂、僵尸蜂、野生蜂巢）<\/li><\/ul><h2>蜂巢系统<\/h2><p>与 [B42] ShelterHold: Beehive 模组物品兼容，但不依赖该模组。<\/p><h2>玩家影响<\/h2><p>幸运/不幸特质、植物搜寻技能等级会影响掉落数量。<\/p><h2>兼容性<\/h2><ul><li>完全兼容现有存档<\/li><li>不修改原版树木掉落（原木、树枝等）<\/li><li>兼容所有地图模组<\/li><li>单人测试通过，多人模式预计可用<\/li><li>服务器可通过 SandboxVars 配置<\/li><\/ul><h2>权限<\/h2><ul><li>未经原作者明确许可，不得修改或扩展模组<\/li><li>服务器可自由将本模组加入模组包，并可进行修改，但需注明原作者<\/li><\/ul><h2>常见问题<\/h2><p><strong>A：幸运/不幸特质？为什么我这边没有？<\/strong><\/p><p>B：由于翻译问题或者是原作者加装模组的问题所以我们根本没有。<\/p><p><strong>A：植物搜寻技能等级会影响掉落数量？什么是植物搜寻技能等级？<\/strong><\/p><p>B：植物搜寻技能等级是指原版的搜寻技能等级。<\/p>", "image": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/images/Project%20Zomboid/3542759372/Fruit%20Tree%20Chop%20icon.jpg", "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=fruit-tree-chop", "game": "pz", "type": "mod"}, "source": "pz", "siblings": [{"id": "sotf-mod-install", "title": "森林之子 模组安装教程（含常见问题）"}, {"id": "whiteday-flowers", "title": "恐怖学校白色情人节结局收集"}, {"id": "mod-faq-guide", "title": "模组私帖 · 常见问题说明"}, {"id": "Agent17", "title": "Agent17(特工17)攻略"}, {"id": "debugmenu-source", "title": "调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明"}, {"id": "debugmenu-guide", "title": "调试菜单社区版 - 覆盖版指南"}, {"id": "basements", "title": "Basements - 地下室"}, {"id": "companion-dogs", "title": "Companion Dogs - 同伴犬"}, {"id": "fruit-tree-chop", "title": "Fruit Tree Chop - 砍树掉落果实"}, {"id": "pat-npc", "title": "Pat's NPC - Project Remnants"}], "sibPos": 8};</script>
 <script>
         (function () {
-            var SITE = '千白分享';
+            var SITE = '千白的小站';
             var params = new URLSearchParams(location.search);
             var postId = params.get('id');
             var GAME_NAMES = { pz: '僵尸毁灭工程', forest: '森林之子', whiteday: '恐怖学校 白色情人节', agent17: 'Agent17', mc: '我的世界' };

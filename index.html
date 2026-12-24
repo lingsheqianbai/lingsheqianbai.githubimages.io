@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content="0; url=posts.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>千白分享 · 帖子站</title>
+    <title>千白的小站 · 帖子站</title>
     <style>
         body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", sans-serif;
                background: #fdf6f9; color: #2a1a2e; display: flex; align-items: center;
@@ -23,14 +23,15 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{margin-left:auto;flex:0 0 auto;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:1px 9px;pointer-events:none;font-family:inherit;letter-spacing:.02em}#siteVersion.fixed{position:fixed;right:10px;bottom:8px;z-index:60;margin-left:0}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
       d.id = 'siteVersion';
       d.textContent = 'v' + v.version;
       d.title = '主站 ' + v.commitsMain + ' 次 + 子站 ' + v.commitsSub + ' 次 = ' + (v.commitsMain + v.commitsSub) + ' 次提交';
-      document.body.appendChild(d);
+      var tb = document.querySelector('.titlebar');
+      if (tb) tb.appendChild(d); else { d.className = 'fixed'; document.body.appendChild(d); }
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
