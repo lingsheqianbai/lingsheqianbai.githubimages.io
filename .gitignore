@@ -1,5 +1,22 @@
 # 本地交流区（不入库、不发布）
 交流区/
 
-# 本地预览文件
+# 本地 AI / 工具目录（不入库、不发布）
+.dsh/
+.deepseek-harness/
+.claude/
+
+# 本地预览文件与设计稿
 .preview*
+_mock-*.html
+DESIGN.md
+
+# 废弃试验资源
+images/mascots/
+
+# 临时文件与备份
+*.bak
+*.orig
+*.rej
+*.tmp
+*~
