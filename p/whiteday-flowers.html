@@ -1055,6 +1055,7 @@
                 return (d.textContent || '').replace(/\s+/g, '').length;
             }
             var DRAFT_IDS = ['mc-mod-1'];
+            var STATIC_IDS = ["sotf-mod-install", "whiteday-flowers", "mod-faq-guide", "Agent17", "basements", "companion-dogs", "fruit-tree-chop", "pat-npc", "changelog-2", "changelog-1"];
             function splitReveal(el, base) {
                 if (!el) return;
                 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1420,6 +1421,11 @@
                 if (window.__POST__ && window.__POST__.post) {
                     var P = window.__POST__;
                     renderPost(P.post, P.source || 'post', P.siblings || [], typeof P.sibPos === 'number' ? P.sibPos : -1);
+                    return;
+                }
+                // legacy post.html?id=… for pre-rendered posts → jump straight to p/<id>.html
+                if (postId && STATIC_IDS.indexOf(postId) !== -1) {
+                    location.replace('p/' + encodeURIComponent(postId) + '.html');
                     return;
                 }
                 if (postId === 'mod-posts') {
