@@ -43,5 +43,27 @@
     "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=pat-npc",
     "game": "pz",
     "type": "mod"
+  },
+  {
+    "id": "debugmenu-source",
+    "title": "调试菜单社区版 - 关于“源”与当前作弊模式使用情况的说明",
+    "date": "2026-12-24",
+    "summary": "什么是“源”、官方源与模拟源的区别、为什么模拟源不能完全复原，以及 -debug 启动参数和 jar 替换文件的作用。",
+    "image": "images/Project%20Zomboid/3735377688/icon.png",
+    "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=debugmenu-source",
+    "content": "<h2>一、什么是“源”？</h2>\n<p>在最新的游戏更新中，我添加了提示信息，用来告诉您当前是否已经启用了“源”。</p>\n<h2>二、官方源与模拟源有什么区别？</h2>\n<p><strong>官方源：</strong>在《僵尸毁灭工程》42.15版本更新之前，作弊模式可以正常启用。我们可以直接获取并使用官方的功能，无需经过任何许可。</p>\n<p><strong>42.15更新后：</strong>官方封锁了作弊模式，现在必须经过官方的“同意”才能使用相关功能，否则即使拿到了也无法使用，就像被上了锁一样。</p>\n<h2>三、为什么要做“模拟源”？为什么它不能完全复原？</h2>\n<p>为了解决封锁问题，同时也为了照顾那些担心代码有入侵行为的玩家，我制作了“模拟源”。</p>\n<p>但模拟源的效果不是百分百复原，原因是官方校验层会检测异常。举个例子：当我尝试通过模拟层让角色获得“无敌”状态时，官方检测到后就会立刻把我“打退回去”，所以我最终只能改为让角色每秒恢复100%的生命值，而无法实现真正的无敌。</p>\n<h2>四、关于启动参数 -debug</h2>\n<p>如果想正确使用官方源，需要在游戏启动项中填写 <code>-debug</code>。</p>\n<p>但是，填写 <code>-debug</code> 虽然能让它正常工作，却也带来一些对普通玩家不太友好的体验：</p>\n<ul>\n<li>当你按下快捷键（比如加速键 F5 等）时，会弹出调试物品窗口，非常烦人；</li>\n<li>游戏过程中还会弹出报错弹窗，并不是所有玩家都知道如何关闭这些弹窗。</li>\n</ul>\n<h2>五、感谢耄耋大佬的 jar 替换文件</h2>\n<p>这里要特别感谢 耄耋 大佬提供的 jar 替换文件。</p>\n<p>这个文件的作用是什么呢？可以这样理解：覆盖掉原来的 <code>projectzomboid.jar</code> 文件后，相当于重新给游戏角色添加了权限，让你能够启用一些被封锁的功能。</p>\n<p>不过，这个替换的效果仅限于“模式切换”（比如作弊模式的开关），对于其他功能（例如地下室列表等）仍然无效。</p>",
+    "game": "pz",
+    "type": "mod"
+  },
+  {
+    "id": "debugmenu-guide",
+    "title": "调试菜单社区版 - 覆盖版指南",
+    "date": "2026-12-24",
+    "summary": "覆盖版（jar 补丁）替换步骤：用压缩软件打开 projectzomboid.jar，把模组里的 zombie 文件夹拖入覆盖，共 7 步。",
+    "image": "images/Project%20Zomboid/3735377688/icon.png",
+    "externalUrl": "https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=debugmenu-guide",
+    "content": "<ol>\n<li>关闭游戏</li>\n<li>找到游戏安装目录（Steam → 右键 Project Zomboid → 管理 → 浏览本地文件）</li>\n<li>找到 <code>projectzomboid.jar</code>，用压缩软件（如 WinRAR、7-Zip）打开它（不要解压，只是打开）</li>\n<li>打开你的 Steam 创意工坊模组存放文件夹：<br><code>...\\SteamLibrary\\steamapps\\workshop\\content\\108600\\3735377688\\</code><br>（注意：新项目 ID 为 <code>3735377688</code>，不是旧版 <code>3720332165</code>）</li>\n<li>进入 <code>DebugMenu</code> 或 <code>DebugMenu_PlayerCheats</code> 文件夹，找到 <code>zombie</code> 文件夹</li>\n<li>把整个 <code>zombie</code> 文件夹拖入已打开的 <code>projectzomboid.jar</code> 窗口中，提示覆盖时选择“是”</li>\n<li>关闭压缩软件，启动游戏，并启用 <code>PlayerCheats</code> 分支模组</li>\n</ol>",
+    "game": "pz",
+    "type": "mod"
   }
 ]
