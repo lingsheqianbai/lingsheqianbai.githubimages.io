@@ -1288,8 +1288,8 @@
                     if (!/^https?:/i.test(imgUrl)) imgUrl = 'https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/' + imgUrl.replace(/^\.\//, '');
                     upsertMeta('property', 'og:image', imgUrl);
                 }
-                var ld = document.createElement('script');
-                ld.type = 'application/ld+json';
+                var ld = document.head.querySelector('script[type="application/ld+json"]');
+                if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; document.head.appendChild(ld); }
                 ld.textContent = JSON.stringify({
                     "@context": "https://schema.org",
                     "@type": "Article",
@@ -1302,7 +1302,6 @@
                     "author": { "@type": "Person", "name": "千白" },
                     "image": post.image || undefined
                 }).replace(/<\//g, '<\\/');
-                document.head.appendChild(ld);
                 var content = post.content || '<p>暂无内容。</p>';
                 var kind = 'article'; // one reading template for every post (千白 12-24: 不要特殊版式)
                 var wrap = document.querySelector('.pd-wrap');
